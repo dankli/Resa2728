@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=4">
-<script type="module" src="./app.js?v=4"></script>
+<link rel="stylesheet" href="./styles.css?v=5">
+<script type="module" src="./app.js?v=5"></script>
 </head>
 <body>
 <header class="site-header">
@@ -21,6 +21,7 @@
     <p class="eyebrow">SAS EuroBonus · Vinterexpeditionen</p>
     <h1>Mot en varmare horisont</h1>
     <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska reseguider och observerade bonusrutter för nästa julresa från Norden.</p>
+    <a href="#compare" class="compare-shortcut">Jämför resmålen →</a>
     <div class="nordic-origin"><strong>Avresa från Norden</strong><span>Göteborg (GOT) i första hand · ARN, CPH, OSL, HEL och övriga nordiska flygplatser</span><p id="nordic-status" role="status">Nordisk start kontrolleras när underlaget har laddats.</p></div>
     <div class="stats" aria-live="polite">
       <div><strong id="destination-count">–</strong><span>Potentiella resmål</span></div>
@@ -63,6 +64,37 @@
   <section class="explore" aria-labelledby="explore-heading">
     <div class="section-heading"><div><h2 id="explore-heading">Utforska resmöjligheterna</h2><p id="data-status" role="status">Hämtar senaste publicerade ögonblicksbild…</p></div><div class="actions"><button id="reload" type="button">Uppdatera</button><label class="file-button" for="import-file">Importera JSON<input id="import-file" type="file"></label></div></div>
     <p id="import-status" role="status" class="import-status"></p>
+    <nav class="view-switch" aria-label="Utforska eller jämför">
+      <a href="#" id="view-destinations" aria-current="page">Resmål &amp; flyg</a>
+      <a href="#compare" id="view-compare">Jämför resmål</a>
+    </nav>
+    <section id="compare" class="compare-panel" aria-labelledby="compare-heading" hidden>
+      <div class="compare-intro">
+        <h3 id="compare-heading">Hitta rätt julresa</h3>
+        <p>Jämför slutresmålen på lika villkor. Klimat och bad bedöms för jul och nyår; priserna är planeringsvärden för hela familjen.</p>
+        <p id="compare-data-status" class="muted" role="status"></p>
+      </div>
+      <details class="budget-settings">
+        <summary id="budget-summary">Budgetantaganden</summary>
+        <p class="muted">Gemensamma, redigerbara planeringsschabloner för fyra personer och två hotellrum. Samma antal nätter och budgetdagar för alla resmål. Välj hotellreferens från reseguiderna eller ändra övriga reserver efter behov.</p>
+        <div class="budget-fields">
+          <label>Antal nätter<input id="budget-nights" type="number" min="1" max="30" step="1" value="14" inputmode="numeric"></label>
+          <label>Hotellreferens<select id="budget-hotel"><option value="peak">Högsäsong / december</option><option value="average">Historiskt genomsnitt</option></select></label>
+          <label>Mat &amp; dryck, kr/dag<input id="budget-meals" type="number" min="0" max="20000" step="100" value="1000" inputmode="numeric"></label>
+          <label>Aktiviteter &amp; lokal transport, kr/dag<input id="budget-activities" type="number" min="0" max="20000" step="100" value="500" inputmode="numeric"></label>
+          <label>Flygskatter &amp; flygreserv, kr totalt<input id="budget-flightCash" type="number" min="0" max="300000" step="100" value="0" inputmode="numeric"></label>
+        </div>
+        <button type="button" id="budget-reset" class="text-button">Återställ schabloner</button>
+      </details>
+      <div class="compare-toolbar">
+        <div><h4>Välj resmål</h4><div class="compare-select-actions"><button id="compare-all" class="text-button" type="button">Välj alla</button><button id="compare-none" class="text-button" type="button">Avmarkera alla</button></div></div>
+        <div id="compare-choices" class="compare-choices" aria-label="Resmål att jämföra"></div>
+        <div class="compare-sort-row"><p id="compare-count" class="muted" role="status"></p><label>Sortera efter <select id="compare-sort"><option value="beach">Badmöjligheter</option><option value="budget">Lägsta familjekalkyl</option><option value="seats">Bonusobservationer</option><option value="name">Resmål A–Ö</option></select></label></div>
+      </div>
+      <div class="compare-notice"><strong>Så ska bonusplatserna läsas</strong><p>Antal ruttobservationer med minst fyra platser i en grupp, på samtliga visade utresesegment. Premium+ betyder Premium, Business eller First genom hela den observerade utresan. Det är varken en sannolikhet eller en bokningsbarhetskontroll. Omvända kontroller, okänd kapacitet och separata grupper räknas inte som fyra. Nordisk start och verifierad t/r visas separat.</p></div>
+      <div id="compare-cards" class="compare-grid"></div>
+    </section>
+    <div id="route-browser">
     <div class="filters">
       <label>Sök<input id="search" type="search" placeholder="Land, ort, flygplats, flygbolag…"></label>
       <label>Destination<select id="destination"><option value="">Alla destinationer</option></select></label>
@@ -76,6 +108,7 @@
     <h3 id="flight-heading" class="flight-heading" hidden>Observerade flygalternativ</h3>
     <div id="routes" class="route-grid"></div>
     <details id="control-panel" class="control-panel" hidden><summary id="control-count"></summary><p class="muted">Omvända kontroller kan ge vägledning om rutter men är inte faktiska förslag på julresans hemresa.</p><div id="control-routes" class="route-grid"></div></details>
+    </div>
   </section>
 </main>
 <footer>LifeOS · Bonusjakten 27/28 <span>Observerad tillgång är inte en bokningsbekräftelse. Natural Earth · kartunderlag.</span></footer>

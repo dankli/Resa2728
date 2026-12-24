@@ -18,6 +18,7 @@ app.js
 geo.js
 data.js
 guides.js
+compare.js
 award-routes.json
 award-routes.schema.json
 map-projection.json
@@ -38,6 +39,7 @@ README.md
 - `geo.js`: WGS84 Plate Carrée (3600 × 1800), storcirkelinterpolation, exakt datumlinjeklyvning.
 - `data.js`: normalisering med Map, senaste observation vinner vid dubbletter på route.id, flygplatskoder normaliseras till versaler.
 - `guides.js`: redaktionella vinterguider per IATA, med land, klimat, familjeanpassade aktiviteter och källhänvisningar.
+- `compare.js`: ren jämförelselogik för redaktionella badbedömningar, familjekalkyl och konservativ platsevidens.
 - `award-routes.json`: publicerad ögonblicksbild enligt schema 1.0, utan personlig poängbalans.
 - `assets/`: originalassets från Drive. Baskarta 3600 × 1800; dekor 1774 × 887. Båda renderas exakt 2:1 med SVG viewBox 0 0 3600 1800, utan crop eller offset. Kartdekor kan stängas av.
 - `#static-routes-layer`: unika observerade segment i aktuellt urval; `#live-nodes-layer`: unika aktiva flygplatser med koordinater. Rutter utan koordinater finns kvar i listan.
@@ -82,3 +84,12 @@ Hämta alltid senaste main före ändringar. Ändra UI-/kartfiler utan att skriv
 Hotellindikatorer är breda historiska genomsnitt och högsäsongs-/decemberreferenser från respektive källsida, inte priser för julen 2027/28. Omräkningen använder den fasta planeringskursen 10 SEK/USD och två rum. Det är inte en komplett familjebudget, all-inclusive-pris eller garanterat pris på en viss hotellstandard. Safari, transfers, måltider och högtidstillägg kan förändra kostnaden kraftigt. Klimat är säsongsnormer, inte väderprognoser. Varje guide länkar till sina källor.
 
 Utgångspunkt är Norden (GOT prioriteras, även ARN, CPH, OSL, HEL och andra nordiska flygplatser). `nordicStart` kontrollerar första segmentet på observerad utresa mot nordiska länder/flygplatskoder. Avsaknad av nordisk start visas som en saknad anslutning eller okänd start; inga ej observerade segment ritas på kartan. En observerad nordisk start innebär inte att genomgående biljett är bokningsbar. Omvända kontroller är inte hemreseförslag. 
+
+
+### Jämför resmål
+
+Öppna `#compare` för att jämföra alla potentiella slutresmål i det aktuella underlaget oberoende av flygfiltren. Välj en kortlista, sortera efter badmöjligheter, kalkyl, bonusobservationer eller namn. Nya slutresmål utan guide visas med saknat klimat-/prisunderlag; omvända kontroller ingår inte.
+
+Standardkalkylen använder lika 14 nätter/budgetdagar, två hotellrum (högsäsongs-/decemberreferens från guiden, 10 SEK/USD), 1 000 kr/dag för hela familjens mat och dryck, 500 kr/dag för aktiviteter och lokala transporter samt 0 kr flygreserv och extra tillval. Dessa är redigerbara **schabloner**, inte lokala offerter eller individuellt uppmätta familjekostnader. Safari, lodger, inträden, flygskatter och jul-/nyårstillägg kan kräva stora extra belopp. Välj genomsnitt eller högsäsong, ändra antalet nätter och använd separat tillval per resmål. När flygreserven är noll visas landbudget utan flyg. En flygreserv är en uppskattning, inte ett flygpris. Ingen personlig budget sparas eller skickas.
+
+Platsevidens är antal unika ruttobservationer (inte antal flyg eller sannolikhet): `AVAILABLE_OBSERVED` med sammanhängande award-segment och minst en grupp där både begärda passagerare och observerade platser är >= 4, samt känd kabin på varje segment. Premium+ avser endast Premium/Business/First genom hela den observerade utresan; Business/First visas som delmängd. Separata grupper adderas inte, då de kan dela inventarie. Omvända kontroller, gamla observationer märkta STALE och okända platser räknas inte som fyra. Nordisk start kräver faktiskt observerat första utresesegment från Norden. Genomgående från Norden kräver också rätt kandidatklass; verifierad t/r kräver dessutom observerat hemreseben med fyra platser och retur till ursprunglig flygplats. Inga kontroller av realtidsplatser eller voucher görs.

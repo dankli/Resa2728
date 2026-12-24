@@ -53,3 +53,56 @@
 .flight-heading{font-family:Cinzel,Georgia,serif;font-size:1.15rem;margin:0 0 .8rem}
 @media(max-width:850px){.guide-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.guide-facts>div{padding:.6rem}.guide-facts strong{font-size:.83rem}.guide-hotel-prices strong{font-size:1.05rem}.guide-section p,.guide-section li{font-size:.84rem}}
+
+/* Destination comparison: matching metrics, spacious on mobile. */
+.compare-shortcut{display:inline-block;color:#914d36;font-size:.89rem;font-weight:600;text-underline-offset:3px;margin:.1rem 0}
+.view-switch{display:flex;gap:.35rem;border-bottom:1px solid var(--line);margin:.5rem 0 1rem;flex-wrap:wrap}
+.view-switch a{padding:.7rem 1rem;border-radius:5px 5px 0 0;text-decoration:none;color:#735444;font-size:.88rem;font-weight:600;border:1px solid transparent}
+.view-switch a[aria-current="page"]{background:#eee4cc;border-color:var(--line);border-bottom-color:#eee4cc;color:#914d36}
+.view-switch a:hover{background:#f0e7d2}
+.compare-panel[hidden],#route-browser[hidden]{display:none}
+.compare-intro h3{font-family:Cinzel,Georgia,serif;font-size:clamp(1.2rem,3vw,1.6rem);margin:.1rem 0 .45rem}
+.compare-intro p{font-size:.86rem;max-width:850px;margin:.25rem 0 .6rem}
+.compare-intro p.muted{font-size:.75rem}
+.budget-settings{background:#eee4cc;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.9rem 0}
+.budget-settings summary{cursor:pointer;font-size:.87rem;font-weight:600;color:#694a38;line-height:1.5}
+.budget-settings[open] summary{margin-bottom:.5rem}
+.budget-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:.8rem 0 .25rem}
+.budget-fields label,.compare-sort-row label,.extra-budget{font-size:.73rem;display:flex;flex-direction:column;gap:.35rem;font-weight:600;min-width:0}
+.budget-fields input,.budget-fields select,.compare-sort-row select,.extra-budget input{background:var(--white);border:1px solid #cbb99a;border-radius:4px;min-width:0;width:100%;padding:.6rem .5rem;font-size:.85rem;min-height:42px}
+.compare-toolbar{padding:1rem;border:1px solid var(--line);border-radius:6px;background:#fffcf5;margin:0 0 .8rem}
+.compare-toolbar>div:first-child{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem}
+.compare-toolbar h4{font-size:.9rem;margin:0}.compare-select-actions{display:flex;flex-wrap:wrap;gap:.2rem}
+.compare-select-actions button{font-size:.75rem;padding:.35rem}
+.compare-choices{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:.6rem 0 1rem}
+.compare-choice{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:4px;font-size:.78rem;cursor:pointer}
+.compare-choice:has(input:checked){background:#eee4cc;border-color:#bba585}.compare-choice input{margin:0;flex-shrink:0}
+.compare-sort-row{display:flex;justify-content:space-between;align-items:end;gap:.7rem;flex-wrap:wrap}
+.compare-sort-row p{margin:0 0 .5rem}.compare-sort-row label{width:min(100%,240px)}
+.compare-notice{background:#f0e7d2;border-left:3px solid #4c705e;border-radius:0 4px 4px 0;padding:.8rem 1rem;margin:.8rem 0 1rem;font-size:.79rem}
+.compare-notice strong{color:#3f6251}.compare-notice p{margin:.3rem 0 0;max-width:1100px}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
+.compare-card{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:1rem;display:flex;flex-direction:column;gap:.85rem;min-width:0;overflow-wrap:anywhere;box-shadow:0 4px 12px #49382308}
+.compare-card-header h4{font-family:Cinzel,Georgia,serif;font-size:1.2rem;color:#3e352f;margin:.15rem 0 .3rem}
+.compare-card .destination-code{font-size:.72rem;font-weight:700;letter-spacing:.075em;color:#914d36;margin:0}
+.compare-fit{font-size:.82rem;color:#3f6251;font-weight:600;margin:0}
+.compare-climate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.compare-metric{display:flex;flex-direction:column;gap:.3rem;background:#f4ebd7;border-radius:4px;padding:.65rem;min-width:0}
+.compare-metric span,.compare-metric small{font-size:.69rem;color:var(--muted);line-height:1.45}.compare-metric strong{font-size:.85rem;font-weight:600;line-height:1.4;color:#4e4137}
+.compare-card h5{font-family:Cinzel,Georgia,serif;color:#914d36;font-size:.9rem;margin:0 0 .45rem}
+.compare-experience,.compare-budget,.compare-flights{border-top:1px solid #e7dcc6;padding-top:.75rem}
+.compare-experience p{font-size:.83rem;line-height:1.5;margin:.2rem 0}
+.compare-experience .compare-duration{font-size:.76rem;color:var(--muted)}
+.compare-price-level{font-size:.78rem;color:var(--muted);margin:0 0 .55rem}
+.compare-total{background:#eee4cc;border-radius:5px;padding:.75rem .85rem;display:flex;flex-direction:column;gap:.25rem}
+.compare-total span{font-size:.76rem;color:#735444}.compare-total strong{color:#914d36;font-size:1.6rem;line-height:1.15}.compare-total small{color:var(--muted);font-size:.7rem}
+.budget-breakdown{margin:.7rem 0;font-size:.79rem}.budget-breakdown summary{cursor:pointer;font-weight:600;color:#735444;margin-bottom:.4rem}
+.budget-line{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;border-bottom:1px solid #e7dcc6;padding:.35rem 0}.budget-line strong{white-space:nowrap;font-size:.8rem;color:#694a38}
+.extra-budget{flex-direction:row;align-items:center;justify-content:space-between;gap:.5rem;margin:.6rem 0}.extra-budget input{max-width:125px}
+.compare-budget-note,.compare-observed{font-size:.74rem;color:var(--muted);margin:.5rem 0 0;line-height:1.55}
+.compare-seat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.compare-seat-grid .compare-metric{background:#f1f0e5;border:1px solid #e3e1d1}.compare-seat-grid .compare-metric strong{font-size:1.3rem;line-height:1.1;color:#3f6251}
+.compare-flights .nordic-route-note{margin:.6rem 0 0}
+.compare-card .destination-open{margin-top:auto}
+@media(max-width:850px){.compare-grid{grid-template-columns:1fr}.budget-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-card{padding:.95rem}}
+@media(max-width:480px){.compare-toolbar,.budget-settings{padding:.75rem}.compare-sort-row label{width:100%}.compare-choices{gap:.35rem}.compare-choice{font-size:.72rem;padding:.4rem .45rem}.compare-climate .compare-metric{padding:.55rem}.compare-metric strong{font-size:.78rem}.view-switch a{padding:.65rem .8rem}.compare-notice{padding:.7rem}.budget-fields{gap:.6rem}.budget-fields label{font-size:.7rem}}

@@ -1,6 +1,7 @@
 import {project,greatCirclePaths,layoutAirportLabels} from './geo.js?v=2';
 import {normalizeSnapshot,activeNodes,segments,destinationCode,slugFor,timestamp,groupDestinations,isReverseControl,countryName,nordicStart} from './data.js?v=4';
 import {guideFor,hotelBudgetSek,GUIDE_AS_OF,SEK_PER_USD} from './guides.js?v=1';
+import {comparisonProfile,familyBudget,DEFAULT_BUDGET,boundBudget,awardEvidence} from './compare.js?v=1';
 const $=id=>document.getElementById(id);
 const controls=['search','destination','cabin','candidate','sort'];
 const labels={
@@ -234,8 +235,90 @@ function renderGuide(selected,routes){
   sources.append(sourceList);
   panel.append(grid,sources);
 }
+// Comparison is independent of route filters and works against the current snapshot.
+let compareSelection=null,budgetOptions={...DEFAULT_BUDGET},extras=new Map();
+const compareMode=()=>location.hash==='#compare';
+function compareMetric(label,value,note){
+  const box=el('div','compare-metric');box.append(el('span','',label),el('strong','',value));
+  if(note)box.append(el('small','',note));return box;
+}
+function budgetLine(label,value){
+  const row=el('div','budget-line');row.append(el('span','',label),el('strong','',money(value)));return row;
+}
+function compareCard(item){
+  const {code:c,guide,profile,budget,evidence,group}=item;
+  const card=el('article','compare-card');card.dataset.destination=c;
+  const head=el('div','compare-card-header');
+  head.append(el('p','destination-code',country(c)+' · '+c),el('h4','',name(c)));
+  if(guide)head.append(el('p','compare-fit',guide.fit));
+  card.append(head);
+  const climate=el('div','compare-climate');
+  climate.append(compareMetric('Klimat jul & nyår',guide?.temperature||'Ej bedömt',profile?.weather||''),compareMetric('Badmöjligheter',profile?.beachText||'Ej bedömt'));
+  card.append(climate);
+  const activities=el('div','compare-experience');
+  activities.append(el('h5','','Aktiviteter & vistelse'),el('p','',profile?.activities||guide?.activities?.slice(0,2).join(' ')||'Guide saknas.'),el('p','compare-duration',guide?.duration||'Vistelse ej bedömd'));
+  card.append(activities);
+  const budgetBox=el('div','compare-budget');
+  budgetBox.append(el('h5','','Familjekalkyl'),el('p','compare-price-level',guide?'Prisläge: '+guide.priceLevel:'Hotellunderlag saknas'));
+  if(budget){
+    const total=el('div','compare-total');
+    total.append(el('span','',budget.flights?'Land + flygreserv':'Landbudget (utan flyg)'),el('strong','',money(budget.total)),el('small','',budget.nights+' nätter · 4 personer · 2 rum'));
+    budgetBox.append(total);
+    const detail=el('details','budget-breakdown');
+    detail.append(el('summary','','Visa kostnadsdelar'),el('p','compare-budget-note',guide.hotel.basis+' · '+(budget.basis==='peak'?(guide.hotel.peakLabel==='december'?'decemberreferens':'högsäsongsreferens'):'historiskt genomsnitt')+' · planeringskurs '+SEK_PER_USD+' kr/USD.'),budgetLine('Hotell · '+money(budget.hotelPerNight)+'/natt',budget.hotel),budgetLine('Mat & dryck',budget.meals),budgetLine('Aktiviteter & lokal transport',budget.activities),budgetLine('Extra tillval',budget.extra),budgetLine('Flygreserv',budget.flights));
+    budgetBox.append(detail);
+    const label=el('label','extra-budget');label.append(el('span','','Extra tillval, kr totalt'));
+    const input=el('input');input.type='number';input.min='0';input.max='300000';input.step='100';input.inputMode='numeric';input.value=String(extras.get(c)||0);input.setAttribute('aria-label','Extra tillval för '+name(c));
+    input.addEventListener('change',()=>{extras.set(c,boundBudget('extra',input.value));renderComparison();});
+    label.append(input);budgetBox.append(label);
+    const note=profile?.extraNote||'Större utflykter och särskilda hotelltillägg behöver egen budget.';
+    budgetBox.append(el('p','compare-budget-note',note+' '+(budget.flights?'Flygreserven är ditt antagande, inte verifierat flygpris.':'Flygskatter och flyg ingår inte.')));
+  }else budgetBox.append(el('p','compare-budget-note','Ingen beloppskalkyl förrän hotellunderlag har lagts in.'));
+  card.append(budgetBox);
+  const flights=el('div','compare-flights');
+  flights.append(el('h5','','Fyra bonusplatser · observerat'));
+  const metrics=el('div','compare-seat-grid');
+  metrics.append(compareMetric('Minst 4 platser',String(evidence.four),'av '+evidence.candidates+' kandidater'),compareMetric('Premium+',String(evidence.premium),'varav '+evidence.business+' Business/First'),compareMetric('Från Norden',String(evidence.nordic),evidence.throughNordic+' genomgående'),compareMetric('Verifierad t/r från Norden',String(evidence.roundTrip),'4 på ut- och hemresa'));
+  flights.append(metrics);
+  if(evidence.latest)flights.append(el('p','compare-observed','Senast observerat med fyra: '+date(evidence.latest)));
+  if(!evidence.nordic)flights.append(el('p','nordic-route-note',nordicNote(group.routes)));
+  else flights.append(el('p','nordic-route-note','Nordisk start observerad; kontrollera aktuellt platsläge, voucher och hela biljettvillkoren.'));
+  card.append(flights);
+  const action=el('a','destination-open','Reseguide & flygalternativ');action.href='#destination/'+encodeURIComponent(slug(c));
+  action.setAttribute('aria-label','Reseguide & flygalternativ till '+name(c));
+  action.addEventListener('click',e=>{e.preventDefault();for(const k of ['search','cabin','candidate'])$(k).value='';navigate(c);});
+  card.append(action);return card;
+}
+function renderComparison(){
+  const groups=groupDestinations(all()).filter(g=>!g.controlOnly).sort((a,b)=>name(a.code).localeCompare(name(b.code),'sv'));
+  const selection=compareSelection||new Set(groups.map(g=>g.code));
+  const selected=groups.filter(g=>selection.has(g.code));
+  const choices=$('compare-choices');choices.replaceChildren();
+  for(const g of groups){
+    const choice=el('label','compare-choice'),input=el('input');input.type='checkbox';input.checked=selection.has(g.code);input.value=g.code;
+    input.addEventListener('change',()=>{compareSelection=new Set(selection);if(input.checked)compareSelection.add(g.code);else compareSelection.delete(g.code);renderComparison();$('compare-choices').querySelector('input[value="'+g.code+'"]')?.focus({preventScroll:true});});
+    choice.append(input,el('span','',name(g.code)));choices.append(choice);
+  }
+  $('compare-data-status').textContent=snapshot?'Underlag: '+date(snapshot.meta.generatedAtUtc)+(snapshot.meta.isDemo?' · DEMO':'')+(snapshot.meta.snapshotStatus==='PARTIAL'?' · Delvis export':snapshot.meta.snapshotStatus==='FAILED'?' · Misslyckad export':'')+' · Alla aktuella slutresmål, oberoende av flygfiltren.':'Inväntar ruttunderlag.';
+  $('budget-summary').textContent='Budgetantaganden · '+budgetOptions.nights+' nätter · '+money(budgetOptions.meals+budgetOptions.activities)+'/dag utöver hotell';
+  $('compare-count').textContent=selected.length+' av '+groups.length+' resmål';
+  const items=selected.map(group=>{const c=group.code,guide=guideFor(c);return{code:c,guide,group,profile:comparisonProfile(c),budget:familyBudget(guide,{...budgetOptions,extra:extras.get(c)||0}),evidence:awardEvidence(group.routes,snapshot?.airports||new Map())};});
+  const budgetValue=x=>x.budget?.total??Infinity;
+  const sort={
+    beach:(a,b)=>(b.profile?.beach??-1)-(a.profile?.beach??-1)||budgetValue(a)-budgetValue(b),
+    budget:(a,b)=>budgetValue(a)-budgetValue(b),
+    seats:(a,b)=>b.evidence.roundTrip-a.evidence.roundTrip||b.evidence.throughNordic-a.evidence.throughNordic||b.evidence.nordic-a.evidence.nordic||b.evidence.premium-a.evidence.premium||b.evidence.four-a.evidence.four,
+    name:()=>0
+  }[$('compare-sort').value]||(()=>0);
+  items.sort((a,b)=>sort(a,b)||name(a.code).localeCompare(name(b.code),'sv'));
+  $('compare-cards').replaceChildren(...(items.length?items.map(compareCard):[el('div','empty',groups.length?'Välj ett eller flera resmål ovan.':'Inga slutresmål i underlaget ännu.')]));
+}
 function render(){
-  const rows=filtered(),r=all(),selected=$('destination').value;
+  const comparing=compareMode();
+  $('compare').hidden=!comparing;$('route-browser').hidden=comparing;
+  $('view-destinations').toggleAttribute('aria-current',!comparing);$('view-compare').toggleAttribute('aria-current',comparing);
+  if(comparing)$('view-compare').setAttribute('aria-current','page');else $('view-destinations').setAttribute('aria-current','page');
+  const r=all(),rows=comparing?r:filtered(),selected=$('destination').value;
   const groups=groupDestinations(rows),holiday=groups.filter(g=>!g.controlOnly),control=groups.filter(g=>g.controlOnly);
   $('route-count').textContent=r.length;
   $('verified-count').textContent=r.filter(verified).length;
@@ -261,6 +344,7 @@ function render(){
   controlGrid.replaceChildren(...(selected?[]:control.map(makeDestinationCard)));
   $('control-count').textContent=`Omvända kontroller (${control.length} orter, ${control.reduce((n,g)=>n+g.routes.length,0)} kandidater)`;
   if(!selected&&!holiday.length&&control.length)controlPanel.open=true;
+  if(comparing)renderComparison();
   showMap(rows);
 }
 function install(raw,source){
@@ -294,7 +378,19 @@ $('reload').addEventListener('click',reload);
 for(const key of controls){
   $(key).addEventListener(key==='search'?'input':'change',()=>key==='destination'?navigate($('destination').value):render());
 }
-window.addEventListener('hashchange',()=>{$('destination').value=slugCode();render();});
+window.addEventListener('hashchange',()=>{$('destination').value=slugCode();render();if(compareMode()||$('destination').value)$('explore-heading').scrollIntoView({block:'start'});});
+$('compare-all').addEventListener('click',()=>{compareSelection=null;renderComparison();});
+$('compare-none').addEventListener('click',()=>{compareSelection=new Set();renderComparison();});
+$('compare-sort').addEventListener('change',renderComparison);
+for(const key of ['nights','meals','activities','flightCash']){
+  $('budget-'+key).addEventListener('change',e=>{budgetOptions[key]=boundBudget(key,e.target.value,budgetOptions[key]);e.target.value=String(budgetOptions[key]);renderComparison();});
+}
+$('budget-hotel').addEventListener('change',e=>{budgetOptions.hotelBasis=e.target.value;renderComparison();});
+$('budget-reset').addEventListener('click',()=>{
+  budgetOptions={...DEFAULT_BUDGET};extras.clear();
+  for(const k of ['nights','meals','activities','flightCash'])$('budget-'+k).value=String(budgetOptions[k]);
+  $('budget-hotel').value=budgetOptions.hotelBasis;renderComparison();
+});
 $('clear-filters').addEventListener('click',()=>{for(const key of controls)$(key).value=key==='sort'?'newest':'';navigate('');render();});
 $('decor-toggle').addEventListener('change',e=>{$('map-viewport').dataset.decor=e.target.checked?'on':'off';});
 function setZoom(z){
@@ -305,6 +401,6 @@ function setZoom(z){
 }
 $('zoom-in').addEventListener('click',()=>setZoom(zoom+.5));$('zoom-out').addEventListener('click',()=>setZoom(zoom-.5));$('zoom-reset').addEventListener('click',()=>setZoom(1));
 let oldWidth=0;
-const resizeObserver=new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-oldWidth)>.5){oldWidth=width;if(snapshot)showMap(filtered());}});
+const resizeObserver=new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-oldWidth)>.5){oldWidth=width;if(snapshot)showMap(compareMode()?all():filtered());}});
 resizeObserver.observe($('map-viewport'));
-setZoom(1);reload();
+setZoom(1);reload().then(()=>{if(compareMode())$('explore-heading').scrollIntoView({block:'start'});});

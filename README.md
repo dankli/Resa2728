@@ -17,6 +17,7 @@ styles.css
 app.js
 geo.js
 data.js
+guides.js
 award-routes.json
 award-routes.schema.json
 map-projection.json
@@ -36,6 +37,7 @@ README.md
 - `app.js`: hash-navigering (#destination/<slug>), presentation, filtrering, sortering och lokal JSON-import.
 - `geo.js`: WGS84 Plate Carrée (3600 × 1800), storcirkelinterpolation, exakt datumlinjeklyvning.
 - `data.js`: normalisering med Map, senaste observation vinner vid dubbletter på route.id, flygplatskoder normaliseras till versaler.
+- `guides.js`: redaktionella vinterguider per IATA, med land, klimat, familjeanpassade aktiviteter och källhänvisningar.
 - `award-routes.json`: publicerad ögonblicksbild enligt schema 1.0, utan personlig poängbalans.
 - `assets/`: originalassets från Drive. Baskarta 3600 × 1800; dekor 1774 × 887. Båda renderas exakt 2:1 med SVG viewBox 0 0 3600 1800, utan crop eller offset. Kartdekor kan stängas av.
 - `#static-routes-layer`: unika observerade segment i aktuellt urval; `#live-nodes-layer`: unika aktiva flygplatser med koordinater. Rutter utan koordinater finns kvar i listan.
@@ -48,7 +50,7 @@ Kartgeometri: Natural Earth 1:110m land polygons (public domain). Illustration o
 
 Drive är primär källa för ögonblicksbilder; GitHub innehåller en publik kopia. Det senast publicerade underlaget laddas automatiskt med `fetch` över HTTPS. Lokal import ersätter ögonblicksbilden i minnet, utan uppladdning till GitHub eller Drive. En ny import av samma fil skapar inga dubbletter. Filväljaren har inget accept-attribut. Filimport är reservväg, inte huvudflöde.
 
-Observerat är inte samma sak som bokningsbart nu. Kandidattyp, observationstid, returstatus, kabiner, antal platser och kalkylantaganden kommer från exporten. Regionala delben får aldrig presenteras som en hel resa från Sverige. Zonpriser (260k Östafrika, 360k Södra Afrika, 380k Sydostasien) är indikativa planeringsvärden enligt briefen, inte verifierade priser. Exportens sökfönster kan vara snävare än appens övergripande vinterperiod.
+Observerat är inte samma sak som bokningsbart nu. Kandidattyp, observationstid, returstatus, kabiner, antal platser och kalkylantaganden kommer från exporten. Regionala delben får aldrig presenteras som en hel resa från Norden. Zonpriser (260k Östafrika, 360k Södra Afrika, 380k Sydostasien) är indikativa planeringsvärden enligt briefen, inte verifierade priser. Exportens sökfönster kan vara snävare än appens övergripande vinterperiod.
 
 ## Automatisk synk från Drive (valfri)
 
@@ -71,3 +73,12 @@ Hämta alltid senaste main före ändringar. Ändra UI-/kartfiler utan att skriv
 ### Destinationsöversikt
 
 Översikten grupperar filtrerade observationer per destinations-IATA. Varje resmål visas en gång med antal kandidater; välj kortet för alla detaljrutter. Omvända kontrollrutter med egna destinationer visas i en separat utfällbar sektion. Prisindikationen på destinationskortet visas endast vid jämförbart omfång (regionalt delben, långdistansdel eller genomgående). Inga observationer tas bort från exporten.
+
+
+### Vinterguider och nordisk start
+
+`guides.js` är fristående från export/synk. De åtta aktuella potentiella slutresmålen har reseguider; nya destinationer utan guide får en tydlig platshållare. Land visas med svenskt namn, och resmålens namn kan skilja sig från den faktiska flygplatsens namn. Tidigare hash-länkar fungerar fortfarande. Guiden visas före flygdetaljerna och påverkas inte av filter för kabin eller ruttstatus.
+
+Hotellindikatorer är breda historiska genomsnitt och högsäsongs-/decemberreferenser från respektive källsida, inte priser för julen 2027/28. Omräkningen använder den fasta planeringskursen 10 SEK/USD och två rum. Det är inte en komplett familjebudget, all-inclusive-pris eller garanterat pris på en viss hotellstandard. Safari, transfers, måltider och högtidstillägg kan förändra kostnaden kraftigt. Klimat är säsongsnormer, inte väderprognoser. Varje guide länkar till sina källor.
+
+Utgångspunkt är Norden (GOT prioriteras, även ARN, CPH, OSL, HEL och andra nordiska flygplatser). `nordicStart` kontrollerar första segmentet på observerad utresa mot nordiska länder/flygplatskoder. Avsaknad av nordisk start visas som en saknad anslutning eller okänd start; inga ej observerade segment ritas på kartan. En observerad nordisk start innebär inte att genomgående biljett är bokningsbar. Omvända kontroller är inte hemreseförslag. 

@@ -23,3 +23,33 @@
 .control-panel summary{cursor:pointer;font-weight:600;font-size:.88rem}
 .control-panel .route-grid{margin-top:.9rem}
 #explore-heading{scroll-margin-top:1rem}
+
+.nordic-origin{background:#f0e7d2;border:1px solid var(--line);border-left:3px solid #4c705e;border-radius:0 5px 5px 0;max-width:850px;padding:.85rem 1rem;margin-top:1.2rem}
+.nordic-origin strong,.nordic-origin span{display:block}.nordic-origin strong{font-size:.95rem;color:#3f6251}.nordic-origin span{font-size:.83rem;margin:.25rem 0}
+.intro .nordic-origin p,.nordic-origin p{font-size:.8rem;color:var(--muted);margin:.35rem 0 0}
+.guide-preview{border-top:1px solid #e7dcc6;padding-top:.6rem}
+.destination-card .guide-fit{font-weight:600;color:#3f6251;margin:0}
+.destination-card .guide-preview-climate,.destination-card .guide-preview-budget{font-size:.79rem;margin:.2rem 0;color:var(--muted)}
+.nordic-route-note,.route-card .nordic-route-note{font-size:.77rem;line-height:1.55;color:#735444;background:#f4ebd7;padding:.55rem .7rem;border-radius:4px;margin:0}
+.travel-guide{border:1px solid var(--line);border-radius:7px;background:var(--white);padding:clamp(1rem,3vw,1.7rem);margin-bottom:1.6rem}
+.travel-guide[hidden],.flight-heading[hidden]{display:none}
+.travel-guide h3{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 .5rem;color:#914d36}
+.guide-intro{max-width:900px;font-size:.95rem}
+.guide-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.8rem 0 1.2rem}
+.guide-facts>div{background:#eee4cc;border:1px solid var(--line);border-radius:5px;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.3rem;overflow-wrap:anywhere}
+.guide-facts span,.guide-hotel-prices span,.guide-hotel-prices small{font-size:.72rem;color:var(--muted)}
+.guide-facts strong{font-size:.9rem;color:#594636;line-height:1.45}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.3rem}
+.guide-section{border-top:1px solid #e7dcc6;padding-top:.8rem;min-width:0}
+.guide-section h4{font-family:Cinzel,Georgia,serif;font-size:1rem;color:#914d36;margin:0 0 .6rem}
+.guide-section p,.guide-section li{font-size:.86rem;line-height:1.65;margin:.35rem 0 .65rem}
+.guide-section .nordic-route-note{font-size:.8rem}
+.guide-hotel-prices{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.7rem}
+.guide-hotel-prices>div{display:flex;flex-direction:column;gap:.2rem;background:#f5edda;border-radius:4px;padding:.65rem}
+.guide-hotel-prices strong{color:#914d36;font-size:1.15rem}
+.guide-activities,.guide-sources ul{padding-left:1.25rem;margin:.3rem 0}
+.guide-sources{border-top:1px solid #e7dcc6;padding-top:.8rem;font-size:.8rem;margin-top:.8rem;color:var(--muted)}
+.guide-sources summary{cursor:pointer;font-weight:600}.guide-sources li{margin:.4rem 0}.guide-sources a{color:#914d36;overflow-wrap:anywhere}
+.flight-heading{font-family:Cinzel,Georgia,serif;font-size:1.15rem;margin:0 0 .8rem}
+@media(max-width:850px){.guide-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.guide-facts>div{padding:.6rem}.guide-facts strong{font-size:.83rem}.guide-hotel-prices strong{font-size:1.05rem}.guide-section p,.guide-section li{font-size:.84rem}}

@@ -54,3 +54,21 @@ export function groupDestinations(routes){
   }
   return [...groups.values()];
 }
+
+// An origin is a planning fact, not proof of a through award or available return.
+export const NORDIC_COUNTRIES=new Set(['SE','DK','NO','FI','IS']);
+export const NORDIC_HUBS=['GOT','ARN','CPH','OSL','HEL','KEF'];
+const regionNames=new Intl.DisplayNames(['sv'],{type:'region'});
+export function countryName(region){
+  const value=String(region??'').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(value)?regionNames.of(value):'Land ej angivet';
+}
+export function nordicStart(route,airports){
+  if(isReverseControl(route))return {status:'reverse',origin:null};
+  const leg=route.legs.find(l=>l.direction==='OUTBOUND');
+  const origin=leg?.segments[0]?.origin;
+  if(!origin)return {status:'unknown',origin:null};
+  const country=airports.get(origin)?.country;
+  if(NORDIC_COUNTRIES.has(String(country??'').toUpperCase())||NORDIC_HUBS.includes(origin))return {status:'nordic',origin};
+  return {status:country?'missing':'unknown',origin};
+}

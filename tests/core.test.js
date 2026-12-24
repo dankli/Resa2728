@@ -35,3 +35,39 @@ test('destination overview groups candidates without losing any rows, and separa
   assert.equal(mixed.length,1);
   assert.equal(mixed[0].controlOnly,false);
 });
+test('every existing holiday destination has a complete country-matched guide',async()=>{
+  const {GUIDES,guideFor,hotelBudgetSek}=await import('../guides.js');
+  const {groupDestinations,countryName}=await import('../data.js');
+  const snapshot=normalizeSnapshot(fixture);
+  const groups=groupDestinations([...snapshot.routes.values()]).filter(g=>!g.controlOnly);
+  assert.equal(groups.length,8);
+  for(const {code} of groups){
+    const g=guideFor(code.toLowerCase());
+    assert.ok(g,code);
+    assert.equal(g.country,snapshot.airports.get(code).country);
+    assert.notEqual(countryName(g.country),'Land ej angivet');
+    for(const k of ['name','intro','fit','temperature','duration','climate','priceLevel','cost','food','stay','nordic'])assert.ok(g[k]?.length,k+' '+code);
+    assert.ok(g.activities.length>=3);
+    assert.ok(g.sources.length>=3&&g.sources.every(s=>s[1].startsWith('https://')));
+    assert.ok(g.hotel.averageUsd>0&&g.hotel.peakUsd>=g.hotel.averageUsd);
+    assert.ok(hotelBudgetSek(g).average>0);
+  }
+  assert.equal(Object.keys(GUIDES).length,8);
+  assert.equal(guideFor('xxx'),null);
+  assert.deepEqual(hotelBudgetSek(guideFor('MBA')),{average:1020,peak:1900});
+});
+test('Nordic origin is distinguished from incomplete, reverse and unknown observations',async()=>{
+  const {nordicStart}=await import('../data.js');const s=normalizeSnapshot(fixture);
+  const rows=[...s.routes.values()];
+  assert.equal(rows.filter(r=>nordicStart(r,s.airports).status==='nordic').length,0);
+  const original=rows.find(r=>nordicStart(r,s.airports).status==='missing');
+  assert.ok(original);
+  const route=structuredClone(original);
+  route.legs.find(l=>l.direction==='OUTBOUND').segments[0].origin='GOT';
+  assert.deepEqual(nordicStart(route,s.airports),{status:'nordic',origin:'GOT'});
+  route.legs.find(l=>l.direction==='OUTBOUND').segments[0].origin='TMP';
+  s.airports.set('TMP',{country:'FI'});
+  assert.equal(nordicStart(route,s.airports).status,'nordic');
+  route.tags=['REVERSE_CONTROL'];assert.equal(nordicStart(route,s.airports).status,'reverse');
+  route.tags=[];route.legs.forEach(l=>l.direction='RETURN');assert.equal(nordicStart(route,s.airports).status,'unknown');
+});

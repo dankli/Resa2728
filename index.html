@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=3">
-<script type="module" src="./app.js?v=3"></script>
+<link rel="stylesheet" href="./styles.css?v=4">
+<script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
 <header class="site-header">
@@ -20,7 +20,8 @@
   <section class="intro">
     <p class="eyebrow">SAS EuroBonus · Vinterexpeditionen</p>
     <h1>Mot en varmare horisont</h1>
-    <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska observerade bonusrutter och hitta nästa steg mot julresan.</p>
+    <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska reseguider och observerade bonusrutter för nästa julresa från Norden.</p>
+    <div class="nordic-origin"><strong>Avresa från Norden</strong><span>Göteborg (GOT) i första hand · ARN, CPH, OSL, HEL och övriga nordiska flygplatser</span><p id="nordic-status" role="status">Nordisk start kontrolleras när underlaget har laddats.</p></div>
     <div class="stats" aria-live="polite">
       <div><strong id="destination-count">–</strong><span>Potentiella resmål</span></div>
       <div><strong id="route-count">–</strong><span>Ruttkandidater</span></div>
@@ -63,7 +64,7 @@
     <div class="section-heading"><div><h2 id="explore-heading">Utforska resmöjligheterna</h2><p id="data-status" role="status">Hämtar senaste publicerade ögonblicksbild…</p></div><div class="actions"><button id="reload" type="button">Uppdatera</button><label class="file-button" for="import-file">Importera JSON<input id="import-file" type="file"></label></div></div>
     <p id="import-status" role="status" class="import-status"></p>
     <div class="filters">
-      <label>Sök<input id="search" type="search" placeholder="Flygplats, ort, flygbolag…"></label>
+      <label>Sök<input id="search" type="search" placeholder="Land, ort, flygplats, flygbolag…"></label>
       <label>Destination<select id="destination"><option value="">Alla destinationer</option></select></label>
       <label>Kabin<select id="cabin"><option value="">Alla kabiner</option><option value="BUSINESS">Business</option><option value="PREMIUM">Premium</option><option value="ECONOMY">Economy</option><option value="FIRST">First</option></select></label>
       <label>Ruttstatus<select id="candidate"><option value="">Alla statusar</option><option value="THROUGH_AWARD_VERIFIED">Genomgående verifierad</option><option value="LONG_HAUL_ONLY">Endast långdistans</option><option value="REGIONAL_SEGMENT">Regionalt delben</option><option value="UNVERIFIED">Ej verifierad</option></select></label>
@@ -71,6 +72,8 @@
     </div>
     <div class="results-heading"><p id="result-count"></p><button id="clear-filters" type="button" class="text-button">Rensa filter</button></div>
     <div id="destination-summary" hidden></div>
+    <section id="travel-guide" class="travel-guide" aria-label="Reseguide" hidden></section>
+    <h3 id="flight-heading" class="flight-heading" hidden>Observerade flygalternativ</h3>
     <div id="routes" class="route-grid"></div>
     <details id="control-panel" class="control-panel" hidden><summary id="control-count"></summary><p class="muted">Omvända kontroller kan ge vägledning om rutter men är inte faktiska förslag på julresans hemresa.</p><div id="control-routes" class="route-grid"></div></details>
   </section>

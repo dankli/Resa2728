@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {greatCirclePaths,project} from '../geo.js';
 import {normalizeSnapshot,activeNodes,slugFor} from '../data.js';
-const fixture=JSON.parse(readFileSync(new URL('../award-routes.json',import.meta.url),'utf8'));
+// Frozen public reference for regression tests: live exports change on each sync.
+const fixture=JSON.parse(readFileSync(new URL('./fixtures/award-routes-reference.json',import.meta.url),'utf8'));
 test('Plate Carrée corners and center',()=>{assert.deepEqual(project(-180,90),[0,0]);assert.deepEqual(project(180,-90),[3600,1800]);assert.deepEqual(project(0,0),[1800,900]);});
 function checkPath(paths){for(const p of paths){const pts=[...p.matchAll(/[ML]([\d.-]+),([\d.-]+)/g)].map(m=>[Number(m[1]),Number(m[2])]);assert(pts.every(([x,y])=>x>=0&&x<=3600&&y>=0&&y<=1800));for(let i=1;i<pts.length;i++)assert(Math.abs(pts[i][0]-pts[i-1][0])<=1800);}}
 test('antimeridian crossings in both directions with exact matching edge latitude',()=>{for(const [a,b] of [[{lat:20,lon:170},{lat:40,lon:-170}],[{lat:40,lon:-170},{lat:20,lon:170}]]){const p=greatCirclePaths(a,b);assert.equal(p.length,2);checkPath(p);const edgeA=p[0].split(' ').at(-1).slice(1).split(',').map(Number);const edgeB=p[1].split(' ')[0].slice(1).split(',').map(Number);assert.equal(Math.abs(edgeA[0]-edgeB[0]),3600);assert.equal(edgeA[1],edgeB[1]);}});
@@ -117,4 +118,20 @@ test('comparison rejects unknown, stale, split and non-award seat evidence; veri
   assert.equal(awardEvidence([route],s.airports).roundTrip,1);
   route.legs[1].groups[0].observedAvailableSeats=3;
   assert.equal(awardEvidence([route],s.airports).roundTrip,0);
+});
+
+test('current published export stays compatible and has no personal points balance',async()=>{
+  const {groupDestinations}=await import('../data.js');
+  const {awardEvidence}=await import('../compare.js');
+  const raw=JSON.parse(readFileSync(new URL('../award-routes.json',import.meta.url),'utf8'));
+  assert.equal(raw.snapshotStatus,'COMPLETE');
+  assert.equal(raw.isDemo,false);
+  assert.ok(!('pointsBalance' in (raw.target||{})));
+  const snapshot=normalizeSnapshot(raw);
+  assert.equal(snapshot.routes.size,raw.routes.length);
+  for(const g of groupDestinations([...snapshot.routes.values()])){
+    const e=awardEvidence(g.routes,snapshot.airports);
+    assert.ok(e.roundTrip<=e.throughNordic&&e.throughNordic<=e.nordic&&e.nordic<=e.four&&e.four<=e.candidates);
+    assert.ok(e.business<=e.premium&&e.premium<=e.four);
+  }
 });

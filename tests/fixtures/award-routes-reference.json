@@ -1,0 +1,2283 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-24T04:56:24Z",
+  "runId": "export-map-20271220-20261224T045624Z",
+  "isDemo": false,
+  "snapshotStatus": "COMPLETE",
+  "target": {
+    "outboundFrom": "2027-12-20",
+    "outboundTo": "2027-12-23",
+    "returnFrom": "2028-01-04",
+    "returnTo": "2028-01-07",
+    "passengers": 4
+  },
+  "airports": {
+    "AMS": {
+      "name": "Amsterdam",
+      "country": "NL",
+      "lat": 52.3086,
+      "lon": 4.7639
+    },
+    "ARN": {
+      "name": "Stockholm",
+      "country": "SE",
+      "lat": 59.6519,
+      "lon": 17.9186
+    },
+    "CDG": {
+      "name": "Paris",
+      "country": "FR",
+      "lat": 49.0128,
+      "lon": 2.55
+    },
+    "CPH": {
+      "name": "Copenhagen",
+      "country": "DK",
+      "lat": 55.6179,
+      "lon": 12.656
+    },
+    "DAR": {
+      "name": "Dar es Salaam",
+      "country": "TZ",
+      "lat": -6.8781,
+      "lon": 39.2026
+    },
+    "DSS": {
+      "name": "Diass",
+      "country": "SN",
+      "lat": 14.6711,
+      "lon": -17.0669
+    },
+    "GOT": {
+      "name": "Gothenburg",
+      "country": "SE",
+      "lat": 57.6628,
+      "lon": 12.2798
+    },
+    "JED": {
+      "name": "Jeddah",
+      "country": "SA",
+      "lat": 21.6796,
+      "lon": 39.1565
+    },
+    "JRO": {
+      "name": "Arusha",
+      "country": "TZ",
+      "lat": -3.4294,
+      "lon": 37.0745
+    },
+    "LIS": {
+      "name": "Lisbon",
+      "country": "PT",
+      "lat": 38.7813,
+      "lon": -9.1359
+    },
+    "MBA": {
+      "name": "Mombasa",
+      "country": "KE",
+      "lat": -4.0348,
+      "lon": 39.5942
+    },
+    "MRU": {
+      "name": "Port Louis",
+      "country": "MU",
+      "lat": -20.4302,
+      "lon": 57.6836
+    },
+    "NBO": {
+      "name": "Nairobi",
+      "country": "KE",
+      "lat": -1.3192,
+      "lon": 36.9278
+    },
+    "OSL": {
+      "name": "Oslo",
+      "country": "NO",
+      "lat": 60.1939,
+      "lon": 11.1004
+    },
+    "VFA": {
+      "name": "Victoria Falls",
+      "country": "ZW",
+      "lat": -18.0959,
+      "lon": 25.839
+    },
+    "ZNZ": {
+      "name": "Kiembi Samaki",
+      "country": "TZ",
+      "lat": -6.222,
+      "lon": 39.2249
+    }
+  },
+  "routes": [
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-business-4p-b52f704a9ea2",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ498",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-19T22:20:00Z",
+              "arrivalUtc": "2027-12-19T23:40:00Z",
+              "departureLocal": "2027-12-20T01:20:00+03:00",
+              "arrivalLocal": "2027-12-20T02:40:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-economy-4p-2ed0182b8aba",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ498",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-19T22:20:00Z",
+              "arrivalUtc": "2027-12-19T23:40:00Z",
+              "departureLocal": "2027-12-20T01:20:00+03:00",
+              "arrivalLocal": "2027-12-20T02:40:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-business-4p-c25e2ddb3e5d",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ488",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-19T22:30:00Z",
+              "arrivalUtc": "2027-12-20T00:00:00Z",
+              "departureLocal": "2027-12-20T01:30:00+03:00",
+              "arrivalLocal": "2027-12-20T03:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-economy-4p-898da9adea1c",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ488",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-19T22:30:00Z",
+              "arrivalUtc": "2027-12-20T00:00:00Z",
+              "departureLocal": "2027-12-20T01:30:00+03:00",
+              "arrivalLocal": "2027-12-20T03:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-VFA-2027-12-20-business-4p-03af5563189d",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:06:06Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT",
+        "NEEDS_ZONE_PRICE_CHECK"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "VFA",
+              "flightNumber": "KQ792",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:25:00Z",
+              "arrivalUtc": "2027-12-20T07:40:00Z",
+              "departureLocal": "2027-12-20T07:25:00+03:00",
+              "arrivalLocal": "2027-12-20T09:40:00+02:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 144000,
+        "estimatedFamilyRoundTripPoints": 240000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa",
+          "NEEDS_ZONE_PRICE_CHECK (Southern Africa / 180k t/r per pers enligt SAS grundtabell)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-VFA-2027-12-20-economy-4p-aff809c0d0e4",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:06:06Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT",
+        "NEEDS_ZONE_PRICE_CHECK"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "VFA",
+              "flightNumber": "KQ792",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:25:00Z",
+              "arrivalUtc": "2027-12-20T07:40:00Z",
+              "departureLocal": "2027-12-20T07:25:00+03:00",
+              "arrivalLocal": "2027-12-20T09:40:00+02:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 72000,
+        "estimatedFamilyRoundTripPoints": 120000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa",
+          "NEEDS_ZONE_PRICE_CHECK (Southern Africa / 180k t/r per pers enligt SAS grundtabell)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-business-4p-384c2746952d",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ482",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T06:05:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T09:05:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-economy-4p-aefc55c607dd",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ482",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T06:05:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T09:05:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-68761f90a301",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ602",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T05:40:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T08:40:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-bfefdf5fe820",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ602",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T05:40:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T08:40:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-business-4p-c2785d4658c2",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ490",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T06:00:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T09:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-economy-4p-b5b8cac45f9b",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ490",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T04:40:00Z",
+              "arrivalUtc": "2027-12-20T06:00:00Z",
+              "departureLocal": "2027-12-20T07:40:00+03:00",
+              "arrivalLocal": "2027-12-20T09:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-JRO-2027-12-20-business-4p-ab23bdf8add3",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:13:35Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "JRO",
+              "flightNumber": "KQ426",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T05:15:00Z",
+              "arrivalUtc": "2027-12-20T06:15:00Z",
+              "departureLocal": "2027-12-20T08:15:00+03:00",
+              "arrivalLocal": "2027-12-20T09:15:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-JRO-2027-12-20-economy-4p-c9ae90e4a7be",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:13:35Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "JRO",
+              "flightNumber": "KQ426",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T05:15:00Z",
+              "arrivalUtc": "2027-12-20T06:15:00Z",
+              "departureLocal": "2027-12-20T08:15:00+03:00",
+              "arrivalLocal": "2027-12-20T09:15:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-AMS-2027-12-20-business-4p-309ac9223f32",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:03:35Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REVERSE_CONTROL"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "AMS",
+              "flightNumber": "KQ116",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T05:35:00Z",
+              "arrivalUtc": "2027-12-20T14:35:00Z",
+              "departureLocal": "2027-12-20T08:35:00+03:00",
+              "arrivalLocal": "2027-12-20T15:35:00+01:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 156000,
+        "estimatedFamilyRoundTripPoints": 260000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Omvänd kontrollsökning (ej familjens hemresa)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-AMS-2027-12-20-economy-4p-01666f01d9b7",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:03:35Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REVERSE_CONTROL"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "AMS",
+              "flightNumber": "KQ116",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T05:35:00Z",
+              "arrivalUtc": "2027-12-20T14:35:00Z",
+              "departureLocal": "2027-12-20T08:35:00+03:00",
+              "arrivalLocal": "2027-12-20T15:35:00+01:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 72000,
+        "estimatedFamilyRoundTripPoints": 120000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Omvänd kontrollsökning (ej familjens hemresa)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-CDG-NBO-2027-12-20-business-4p-dad72be498ce",
+      "candidateType": "LONG_HAUL_ONLY",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T04:01:44Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "OUTBOUND_GATEWAY",
+        "NEEDS_FEEDER",
+        "DRY_CARRIER"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "CDG",
+              "destination": "JED",
+              "flightNumber": "SV130",
+              "operatingCarrier": "SV",
+              "departureUtc": "2027-12-20T07:10:00Z",
+              "arrivalUtc": "2027-12-20T12:55:00Z",
+              "departureLocal": "2027-12-20T08:10:00+01:00",
+              "arrivalLocal": "2027-12-20T15:55:00+03:00",
+              "ticketType": "AWARD"
+            },
+            {
+              "origin": "JED",
+              "destination": "NBO",
+              "flightNumber": "SV431",
+              "operatingCarrier": "SV",
+              "departureUtc": "2027-12-20T18:15:00Z",
+              "arrivalUtc": "2027-12-20T22:05:00Z",
+              "departureLocal": "2027-12-20T21:15:00+03:00",
+              "arrivalLocal": "2027-12-21T01:05:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS",
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 156000,
+        "estimatedFamilyRoundTripPoints": 260000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Utgår från europeisk gateway; feeder från Norden ej inkluderad i verifierad tillgänglighet"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-CDG-NBO-2027-12-20-economy-4p-bdb4e640f119",
+      "candidateType": "LONG_HAUL_ONLY",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T04:01:44Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "OUTBOUND_GATEWAY",
+        "NEEDS_FEEDER",
+        "DRY_CARRIER"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "CDG",
+              "destination": "JED",
+              "flightNumber": "SV130",
+              "operatingCarrier": "SV",
+              "departureUtc": "2027-12-20T07:10:00Z",
+              "arrivalUtc": "2027-12-20T12:55:00Z",
+              "departureLocal": "2027-12-20T08:10:00+01:00",
+              "arrivalLocal": "2027-12-20T15:55:00+03:00",
+              "ticketType": "AWARD"
+            },
+            {
+              "origin": "JED",
+              "destination": "NBO",
+              "flightNumber": "SV431",
+              "operatingCarrier": "SV",
+              "departureUtc": "2027-12-20T18:15:00Z",
+              "arrivalUtc": "2027-12-20T22:05:00Z",
+              "departureLocal": "2027-12-20T21:15:00+03:00",
+              "arrivalLocal": "2027-12-21T01:05:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY",
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 72000,
+        "estimatedFamilyRoundTripPoints": 120000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Utgår från europeisk gateway; feeder från Norden ej inkluderad i verifierad tillgänglighet"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-a03d097e1ab9",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ604",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T07:20:00Z",
+              "arrivalUtc": "2027-12-20T08:20:00Z",
+              "departureLocal": "2027-12-20T10:20:00+03:00",
+              "arrivalLocal": "2027-12-20T11:20:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-bb10b15dda26",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ604",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T07:20:00Z",
+              "arrivalUtc": "2027-12-20T08:20:00Z",
+              "departureLocal": "2027-12-20T10:20:00+03:00",
+              "arrivalLocal": "2027-12-20T11:20:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MRU-2027-12-20-business-4p-87986b7eaa55",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:06:56Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT",
+        "NEEDS_ZONE_PRICE_CHECK"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MRU",
+              "flightNumber": "KQ270",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T09:10:00Z",
+              "arrivalUtc": "2027-12-20T13:30:00Z",
+              "departureLocal": "2027-12-20T12:10:00+03:00",
+              "arrivalLocal": "2027-12-20T17:30:00+04:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 144000,
+        "estimatedFamilyRoundTripPoints": 240000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa",
+          "NEEDS_ZONE_PRICE_CHECK (Southern Africa / 180k t/r per pers enligt SAS grundtabell)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MRU-2027-12-20-economy-4p-7edbffae528d",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:06:56Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT",
+        "NEEDS_ZONE_PRICE_CHECK"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MRU",
+              "flightNumber": "KQ270",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T09:10:00Z",
+              "arrivalUtc": "2027-12-20T13:30:00Z",
+              "departureLocal": "2027-12-20T12:10:00+03:00",
+              "arrivalLocal": "2027-12-20T17:30:00+04:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 72000,
+        "estimatedFamilyRoundTripPoints": 120000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa",
+          "NEEDS_ZONE_PRICE_CHECK (Southern Africa / 180k t/r per pers enligt SAS grundtabell)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-business-4p-108ebb15bbb0",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ484",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T09:20:00Z",
+              "arrivalUtc": "2027-12-20T10:45:00Z",
+              "departureLocal": "2027-12-20T12:20:00+03:00",
+              "arrivalLocal": "2027-12-20T13:45:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-economy-4p-ce9eaca4ca5a",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ484",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T09:20:00Z",
+              "arrivalUtc": "2027-12-20T10:45:00Z",
+              "departureLocal": "2027-12-20T12:20:00+03:00",
+              "arrivalLocal": "2027-12-20T13:45:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-a941e1856db3",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ606",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T10:00:00Z",
+              "arrivalUtc": "2027-12-20T11:00:00Z",
+              "departureLocal": "2027-12-20T13:00:00+03:00",
+              "arrivalLocal": "2027-12-20T14:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-d5b50472e1a6",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ606",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T10:00:00Z",
+              "arrivalUtc": "2027-12-20T11:00:00Z",
+              "departureLocal": "2027-12-20T13:00:00+03:00",
+              "arrivalLocal": "2027-12-20T14:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-36679e83e753",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ608",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T12:00:00Z",
+              "arrivalUtc": "2027-12-20T13:00:00Z",
+              "departureLocal": "2027-12-20T15:00:00+03:00",
+              "arrivalLocal": "2027-12-20T16:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-1a167fa37e55",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ608",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T12:00:00Z",
+              "arrivalUtc": "2027-12-20T13:00:00Z",
+              "departureLocal": "2027-12-20T15:00:00+03:00",
+              "arrivalLocal": "2027-12-20T16:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-b8d3902c5ba7",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ610",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T14:00:00Z",
+              "arrivalUtc": "2027-12-20T15:00:00Z",
+              "departureLocal": "2027-12-20T17:00:00+03:00",
+              "arrivalLocal": "2027-12-20T18:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-136c2962a41c",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ610",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T14:00:00Z",
+              "arrivalUtc": "2027-12-20T15:00:00Z",
+              "departureLocal": "2027-12-20T17:00:00+03:00",
+              "arrivalLocal": "2027-12-20T18:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-business-4p-e333e60ca5b6",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ494",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T15:40:00Z",
+              "arrivalUtc": "2027-12-20T17:00:00Z",
+              "departureLocal": "2027-12-20T18:40:00+03:00",
+              "arrivalLocal": "2027-12-20T20:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-ZNZ-2027-12-20-economy-4p-b0b22e9e5a77",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:05:28Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "ZNZ",
+              "flightNumber": "KQ494",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T15:40:00Z",
+              "arrivalUtc": "2027-12-20T17:00:00Z",
+              "departureLocal": "2027-12-20T18:40:00+03:00",
+              "arrivalLocal": "2027-12-20T20:00:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-business-4p-8d895cfec899",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ486",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T15:50:00Z",
+              "arrivalUtc": "2027-12-20T17:15:00Z",
+              "departureLocal": "2027-12-20T18:50:00+03:00",
+              "arrivalLocal": "2027-12-20T20:15:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-DAR-2027-12-20-economy-4p-eab7f78012c7",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:04:09Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "DAR",
+              "flightNumber": "KQ486",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T15:50:00Z",
+              "arrivalUtc": "2027-12-20T17:15:00Z",
+              "departureLocal": "2027-12-20T18:50:00+03:00",
+              "arrivalLocal": "2027-12-20T20:15:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-fbd590c5e60e",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ612",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T16:10:00Z",
+              "arrivalUtc": "2027-12-20T17:10:00Z",
+              "departureLocal": "2027-12-20T19:10:00+03:00",
+              "arrivalLocal": "2027-12-20T20:10:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-4a796b091b47",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ612",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T16:10:00Z",
+              "arrivalUtc": "2027-12-20T17:10:00Z",
+              "departureLocal": "2027-12-20T19:10:00+03:00",
+              "arrivalLocal": "2027-12-20T20:10:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-LIS-DSS-2027-12-20-business-4p-f51a27aba653",
+      "candidateType": "LONG_HAUL_ONLY",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T04:04:05Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "OUTBOUND_GATEWAY",
+        "NEEDS_FEEDER"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "LIS",
+              "destination": "DSS",
+              "flightNumber": "TP1483",
+              "operatingCarrier": "TP",
+              "departureUtc": "2027-12-20T20:45:00Z",
+              "arrivalUtc": "2027-12-21T01:00:00Z",
+              "departureLocal": "2027-12-20T20:45:00+00:00",
+              "arrivalLocal": "2027-12-21T01:00:00+00:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 5,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 156000,
+        "estimatedFamilyRoundTripPoints": 260000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Utgår från europeisk gateway; feeder från Norden ej inkluderad i verifierad tillgänglighet"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-CDG-2027-12-20-business-4p-ca2ca41a0643",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:07:00Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REVERSE_CONTROL"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "CDG",
+              "flightNumber": "KQ112",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T20:59:00Z",
+              "arrivalUtc": "2027-12-21T06:00:00Z",
+              "departureLocal": "2027-12-20T23:59:00+03:00",
+              "arrivalLocal": "2027-12-21T07:00:00+01:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 156000,
+        "estimatedFamilyRoundTripPoints": 260000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Omvänd kontrollsökning (ej familjens hemresa)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-CDG-2027-12-20-economy-4p-af4fe378c4f8",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:07:00Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REVERSE_CONTROL"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "CDG",
+              "flightNumber": "KQ112",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T20:59:00Z",
+              "arrivalUtc": "2027-12-21T06:00:00Z",
+              "departureLocal": "2027-12-20T23:59:00+03:00",
+              "arrivalLocal": "2027-12-21T07:00:00+01:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 72000,
+        "estimatedFamilyRoundTripPoints": 120000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Omvänd kontrollsökning (ej familjens hemresa)"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-business-4p-c81209b5f434",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ624",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T20:59:00Z",
+              "arrivalUtc": "2027-12-20T21:59:00Z",
+              "departureLocal": "2027-12-20T23:59:00+03:00",
+              "arrivalLocal": "2027-12-21T00:59:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "BUSINESS"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 60000,
+        "estimatedFamilyRoundTripPoints": 100000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    },
+    {
+      "id": "outbound-NBO-MBA-2027-12-20-economy-4p-fce00a1c1006",
+      "candidateType": "UNVERIFIED",
+      "inventoryState": "AVAILABLE_OBSERVED",
+      "observedAtUtc": "2026-12-24T01:18:57Z",
+      "source": "sas-partner-api",
+      "tags": [
+        "4_PAX",
+        "REGIONAL_SEGMENT"
+      ],
+      "legs": [
+        {
+          "direction": "OUTBOUND",
+          "segments": [
+            {
+              "origin": "NBO",
+              "destination": "MBA",
+              "flightNumber": "KQ624",
+              "operatingCarrier": "KQ",
+              "departureUtc": "2027-12-20T20:59:00Z",
+              "arrivalUtc": "2027-12-20T21:59:00Z",
+              "departureLocal": "2027-12-20T23:59:00+03:00",
+              "arrivalLocal": "2027-12-21T00:59:00+03:00",
+              "ticketType": "AWARD"
+            }
+          ],
+          "groups": [
+            {
+              "passengers": 4,
+              "cabinBySegment": [
+                "ECONOMY"
+              ],
+              "observedAvailableSeats": 9,
+              "voucherApplied": null
+            }
+          ]
+        }
+      ],
+      "returnStatus": "NOT_OPEN_YET",
+      "price": {
+        "familyOneWayPoints": 30000,
+        "estimatedFamilyRoundTripPoints": 50000,
+        "verifiedFamilyRoundTripPoints": null,
+        "voucherCount": 2,
+        "assumptions": [
+          "Kalkylantagande: 2x Amex 2-4-1 (4 pax betalar för 2; ej bokad voucher)",
+          "Partner enkel = 60% av t/r; estimatedFamilyRoundTripPoints ej verifierad",
+          "Fristående regionalt delben — poäng avser endast detta delben, inte hela resan från Europa"
+        ],
+        "cashFees": []
+      }
+    }
+  ]
+}

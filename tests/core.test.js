@@ -135,3 +135,39 @@ test('current published export stays compatible and has no personal points balan
     assert.ok(e.business<=e.premium&&e.premium<=e.four);
   }
 });
+test('reachable routes exclude unavailable European gateways, isolated legs and reverse controls',async()=>{
+  const {reachablePaths,pathRows}=await import('../reachability.js');
+  const snap=normalizeSnapshot(fixture);
+  const rows=[...snap.routes.values()];
+  const dss=rows.find(r=>r.legs[0].segments[0].origin==='LIS');
+  const disabled=rows.map(r=>r.legs[0].segments[0].origin==='CDG'?{...r,inventoryState:'UNAVAILABLE_OBSERVED'}:r);
+  const paths=reachablePaths(disabled,snap.airports,fixture.target);
+  assert.deepEqual([...paths.keys()],[dss.id]);
+  assert.equal(pathRows(disabled.filter(r=>paths.has(r.id)),paths).length,1);
+  assert.equal(reachablePaths(disabled.map(r=>({...r,inventoryState:'UNAVAILABLE_OBSERVED'})),snap.airports,fixture.target).size,0);
+});
+test('reachable routes can combine chronological observed award legs and admit new Southeast Asia destinations',async()=>{
+  const {reachablePaths,pathRows,pathEvidence,isSoutheastAsia}=await import('../reachability.js');
+  const airports=new Map([['GOT',{country:'SE'}],['CDG',{country:'FR'}],['BKK',{country:'TH'}],['HKT',{country:'TH'}],['SIN',{country:'SG'}],['NBO',{country:'KE'}]]);
+  function r(id,origin,destination,departureUtc,arrivalUtc,cabin='BUSINESS',seats=4){
+    return {id,tags:[],inventoryState:'AVAILABLE_OBSERVED',candidateType:'UNVERIFIED',returnStatus:'UNKNOWN',observedAtUtc:'2026-12-24T08:00:00Z',legs:[{direction:'OUTBOUND',segments:[{origin,destination,departureUtc,arrivalUtc,ticketType:'AWARD'}],groups:[{passengers:4,cabinBySegment:[cabin],observedAvailableSeats:seats}]}]};
+  }
+  const first=r('a','CDG','BKK','2027-12-20T10:00:00Z','2027-12-20T22:00:00Z');
+  const onward=r('b','BKK','HKT','2027-12-21T02:00:00Z','2027-12-21T03:00:00Z','ECONOMY');
+  const tooSoon=r('c','BKK','SIN','2027-12-20T22:30:00Z','2027-12-21T01:00:00Z');
+  const tooLate=r('d','BKK','HKT','2027-12-25T02:00:00Z','2027-12-25T03:00:00Z');
+  const notEnough=r('e','BKK','HKT','2027-12-21T03:00:00Z','2027-12-21T04:00:00Z','BUSINESS',3);
+  const wrongAirport=r('f','NBO','HKT','2027-12-21T03:00:00Z','2027-12-21T04:00:00Z');
+  const reverse={...r('g','CDG','SIN','2027-12-20T10:00:00Z','2027-12-20T22:00:00Z'),tags:['REVERSE_CONTROL']};
+  const feeder=r('h','GOT','CDG','2027-12-20T05:00:00Z','2027-12-20T07:00:00Z','PREMIUM');
+  const rows=[first,onward,tooSoon,tooLate,notEnough,wrongAirport,reverse,feeder];
+  const p=reachablePaths(rows,airports,{outboundFrom:'2027-12-20',outboundTo:'2027-12-23'});
+  assert.deepEqual([...p.keys()].sort(),['a','b','h']);
+  assert.deepEqual(p.get('b').airports,['GOT','CDG','BKK','HKT']);
+  assert.equal(p.get('b').kind,'nordic');
+  assert.deepEqual(pathRows([onward],p).map(r=>r.id),['h','a','b']);
+  const e=pathEvidence([onward],p,airports);
+  assert.equal(e.nordic,1);assert.equal(e.premium,0);assert.equal(e.chains,1);assert.equal(e.throughNordic,0);assert.equal(e.roundTrip,0);
+  assert.equal(isSoutheastAsia('TH'),true);assert.equal(isSoutheastAsia('KE'),false);
+  assert.equal(reachablePaths([{...first,inventoryState:'UNAVAILABLE_OBSERVED'},onward],airports).size,0);
+});

@@ -19,6 +19,7 @@ geo.js
 data.js
 guides.js
 compare.js
+reachability.js
 award-routes.json
 award-routes.schema.json
 map-projection.json
@@ -93,3 +94,10 @@ Utgångspunkt är Norden (GOT prioriteras, även ARN, CPH, OSL, HEL och andra no
 Standardkalkylen använder lika 14 nätter/budgetdagar, två hotellrum (högsäsongs-/decemberreferens från guiden, 10 SEK/USD), 1 000 kr/dag för hela familjens mat och dryck, 500 kr/dag för aktiviteter och lokala transporter samt 0 kr flygreserv och extra tillval. Dessa är redigerbara **schabloner**, inte lokala offerter eller individuellt uppmätta familjekostnader. Safari, lodger, inträden, flygskatter och jul-/nyårstillägg kan kräva stora extra belopp. Välj genomsnitt eller högsäsong, ändra antalet nätter och använd separat tillval per resmål. När flygreserven är noll visas landbudget utan flyg. En flygreserv är en uppskattning, inte ett flygpris. Ingen personlig budget sparas eller skickas.
 
 Platsevidens är antal unika ruttobservationer (inte antal flyg eller sannolikhet): `AVAILABLE_OBSERVED` med sammanhängande award-segment och minst en grupp där både begärda passagerare och observerade platser är >= 4, samt känd kabin på varje segment. Premium+ avser endast Premium/Business/First genom hela den observerade utresan; Business/First visas som delmängd. Separata grupper adderas inte, då de kan dela inventarie. Omvända kontroller, gamla observationer märkta STALE och okända platser räknas inte som fyra. Nordisk start kräver faktiskt observerat första utresesegment från Norden. Genomgående från Norden kräver också rätt kandidatklass; verifierad t/r kräver dessutom observerat hemreseben med fyra platser och retur till ursprunglig flygplats. Inga kontroller av realtidsplatser eller voucher görs.
+
+
+### Visa bara nåbara resmål
+
+`reachability.js` filtrerar hela appen (karta, filter, destinationsvy och jämförelse). Källexporten bevaras oförändrad. Resmål måste ha en observerad utresa med minst fyra platser i en grupp per award-ben, från en nordisk eller europeisk flygplats. Det får också vara en möjlig kedja av upp till tre observerade ruttposter, med samma flygplats vid byten, 2–72 timmars anslutning och högst sju dygn från start till ankomst. Första avgången ska ligga i exportens utresedatumfönster. Kedjor är inte verifierade genomgående biljetter, och visas med ett representativt ruttalternativ per terminal ruttpost; nordisk start prioriteras. Priser på kedjans sista delben får inte tolkas som hela resans poängpris.
+
+Omvända kontrollrutter, otillgängliga och STALE-markerade observationer, saknade avgångs-/ankomsttider och okänd kapacitet exkluderas. Inga hypotetiska anslutningar ritas. För resmål utan nåbar väg visas inte reseguider eller kalkyler i normalvyn; de finns kvar i koden. Alla världsdelar är möjliga, med en särskild Sydostasien-markering när en destination i regionen tillkommer. Ett nytt resmål utan källbaserad guide visas om det är nåbart, med tydligt saknat guideunderlag. Ingen livekontroll eller ny sökning mot SAS görs i appen.

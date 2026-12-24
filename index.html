@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=5">
-<script type="module" src="./app.js?v=5"></script>
+<link rel="stylesheet" href="./styles.css?v=6">
+<script type="module" src="./app.js?v=6"></script>
 </head>
 <body>
 <header class="site-header">
@@ -20,18 +20,18 @@
   <section class="intro">
     <p class="eyebrow">SAS EuroBonus · Vinterexpeditionen</p>
     <h1>Mot en varmare horisont</h1>
-    <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska reseguider och observerade bonusrutter för nästa julresa från Norden.</p>
+    <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska reseguider och observerade bonusrutter från Norden eller Europa – alla världsdelar är öppna.</p>
     <a href="#compare" class="compare-shortcut">Jämför resmålen →</a>
-    <div class="nordic-origin"><strong>Avresa från Norden</strong><span>Göteborg (GOT) i första hand · ARN, CPH, OSL, HEL och övriga nordiska flygplatser</span><p id="nordic-status" role="status">Nordisk start kontrolleras när underlaget har laddats.</p></div>
+    <div class="nordic-origin"><strong>Avresa från Norden eller Europa</strong><span>Göteborg (GOT) i första hand · europeiska nav som alternativ · Sydostasien visas så snart en möjlig väg dyker upp i underlaget.</span><p id="nordic-status" role="status">Avresevägar kontrolleras när underlaget har laddats.</p></div>
     <div class="stats" aria-live="polite">
-      <div><strong id="destination-count">–</strong><span>Potentiella resmål</span></div>
-      <div><strong id="route-count">–</strong><span>Ruttkandidater</span></div>
+      <div><strong id="destination-count">–</strong><span>Resmål med observerad väg</span></div>
+      <div><strong id="route-count">–</strong><span>Observerade vägar</span></div>
       <div><strong id="airport-count">–</strong><span>Flygplatser i urvalet</span></div>
       <div><strong id="verified-count">–</strong><span>Verifierade genomgående</span></div>
     </div>
   </section>
   <section class="map-section" aria-label="Interaktiv världskarta">
-    <div class="section-heading"><div><h2>Flygrutter över världen</h2><p>Välj en destination eller markör för att utforska alternativen.</p></div>
+    <div class="section-heading"><div><h2>Flygrutter över världen</h2><p>Endast observerade vägar från Norden/Europa visas. En möjlig kedja är inte en verifierad genomgående biljett.</p></div>
       <label class="toggle"><input id="decor-toggle" type="checkbox" checked> Kartdekor</label>
     </div>
     <div class="map-frame">
@@ -71,7 +71,7 @@
     <section id="compare" class="compare-panel" aria-labelledby="compare-heading" hidden>
       <div class="compare-intro">
         <h3 id="compare-heading">Hitta rätt julresa</h3>
-        <p>Jämför slutresmålen på lika villkor. Klimat och bad bedöms för jul och nyår; priserna är planeringsvärden för hela familjen.</p>
+        <p>Jämför resmål med fyra observerade bonusplatser från Norden eller Europa. Klimat och bad bedöms för jul och nyår; priserna är planeringsvärden för hela familjen.</p>
         <p id="compare-data-status" class="muted" role="status"></p>
       </div>
       <details class="budget-settings">
@@ -91,7 +91,7 @@
         <div id="compare-choices" class="compare-choices" aria-label="Resmål att jämföra"></div>
         <div class="compare-sort-row"><p id="compare-count" class="muted" role="status"></p><label>Sortera efter <select id="compare-sort"><option value="beach">Badmöjligheter</option><option value="budget">Lägsta familjekalkyl</option><option value="seats">Bonusobservationer</option><option value="name">Resmål A–Ö</option></select></label></div>
       </div>
-      <div class="compare-notice"><strong>Så ska bonusplatserna läsas</strong><p>Antal ruttobservationer med minst fyra platser i en grupp, på samtliga visade utresesegment. Premium+ betyder Premium, Business eller First genom hela den observerade utresan. Det är varken en sannolikhet eller en bokningsbarhetskontroll. Omvända kontroller, okänd kapacitet och separata grupper räknas inte som fyra. Nordisk start och verifierad t/r visas separat.</p></div>
+      <div class="compare-notice"><strong>Så ska bonusplatserna läsas</strong><p>Antal observerade vägar med minst fyra platser i en grupp på varje del. Premium+ kräver Premium, Business eller First genom hela den visade vägen. Kedjor kombinerar endast observerade anslutningar med 2–72 timmar mellan delarna; de är inte verifierade genomgående biljetter. Returen visas separat.</p></div>
       <div id="compare-cards" class="compare-grid"></div>
     </section>
     <div id="route-browser">
@@ -99,8 +99,8 @@
       <label>Sök<input id="search" type="search" placeholder="Land, ort, flygplats, flygbolag…"></label>
       <label>Destination<select id="destination"><option value="">Alla destinationer</option></select></label>
       <label>Kabin<select id="cabin"><option value="">Alla kabiner</option><option value="BUSINESS">Business</option><option value="PREMIUM">Premium</option><option value="ECONOMY">Economy</option><option value="FIRST">First</option></select></label>
-      <label>Ruttstatus<select id="candidate"><option value="">Alla statusar</option><option value="THROUGH_AWARD_VERIFIED">Genomgående verifierad</option><option value="LONG_HAUL_ONLY">Endast långdistans</option><option value="REGIONAL_SEGMENT">Regionalt delben</option><option value="UNVERIFIED">Ej verifierad</option></select></label>
-      <label>Sortera<select id="sort"><option value="newest">Senast observerad</option><option value="points">Lägsta enkelpoäng</option><option value="destination">Destination A–Ö</option><option value="departure">Tidigaste avgång</option></select></label>
+      <label>Ruttstatus<select id="candidate"><option value="">Alla statusar</option><option value="THROUGH_AWARD_VERIFIED">Genomgående verifierad</option><option value="LONG_HAUL_ONLY">Endast långdistans</option><option value="REGIONAL_SEGMENT">Regionalt delben</option><option value="OBSERVED_CHAIN">Möjlig kedja</option><option value="UNVERIFIED">Ej verifierad</option></select></label>
+      <label>Sortera<select id="sort"><option value="newest">Senast observerad</option><option value="points">Lägsta enkelpoäng (visat delben)</option><option value="destination">Destination A–Ö</option><option value="departure">Tidigaste avgång</option></select></label>
     </div>
     <div class="results-heading"><p id="result-count"></p><button id="clear-filters" type="button" class="text-button">Rensa filter</button></div>
     <div id="destination-summary" hidden></div>

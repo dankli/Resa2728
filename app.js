@@ -1,5 +1,5 @@
-import {project,greatCirclePaths,layoutAirportLabels} from './geo.js';
-import {normalizeSnapshot,activeNodes,segments,destinationCode,slugFor,timestamp} from './data.js';
+import {project,greatCirclePaths,layoutAirportLabels} from './geo.js?v=2';
+import {normalizeSnapshot,activeNodes,segments,destinationCode,slugFor,timestamp} from './data.js?v=2';
 const $=id=>document.getElementById(id);
 const controls=['search','destination','cabin','candidate','sort'];
 const labels={

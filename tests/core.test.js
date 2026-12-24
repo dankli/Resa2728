@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {greatCirclePaths,project} from '../geo.js';
+import {normalizeSnapshot,activeNodes,slugFor} from '../data.js';
+const fixture=JSON.parse(readFileSync(new URL('../award-routes.json',import.meta.url),'utf8'));
+test('Plate Carrée corners and center',()=>{assert.deepEqual(project(-180,90),[0,0]);assert.deepEqual(project(180,-90),[3600,1800]);assert.deepEqual(project(0,0),[1800,900]);});
+function checkPath(paths){for(const p of paths){const pts=[...p.matchAll(/[ML]([\d.-]+),([\d.-]+)/g)].map(m=>[Number(m[1]),Number(m[2])]);assert(pts.every(([x,y])=>x>=0&&x<=3600&&y>=0&&y<=1800));for(let i=1;i<pts.length;i++)assert(Math.abs(pts[i][0]-pts[i-1][0])<=1800);}}
+test('antimeridian crossings in both directions with exact matching edge latitude',()=>{for(const [a,b] of [[{lat:20,lon:170},{lat:40,lon:-170}],[{lat:40,lon:-170},{lat:20,lon:170}]]){const p=greatCirclePaths(a,b);assert.equal(p.length,2);checkPath(p);const edgeA=p[0].split(' ').at(-1).slice(1).split(',').map(Number);const edgeB=p[1].split(' ')[0].slice(1).split(',').map(Number);assert.equal(Math.abs(edgeA[0]-edgeB[0]),3600);assert.equal(edgeA[1],edgeB[1]);}});
+test('same point, antipodes and polar route are finite',()=>{assert.deepEqual(greatCirclePaths({lat:0,lon:0},{lat:0,lon:0}),[]);for(const [a,b] of [[{lat:0,lon:0},{lat:0,lon:180}],[{lat:80,lon:-170},{lat:85,lon:30}],[{lat:0,lon:180},{lat:0,lon:-170}]])checkPath(greatCirclePaths(a,b));});
+test('real export normalizes, reimport is idempotent, newest duplicate wins and IATA is case-insensitive',()=>{const first=normalizeSnapshot(fixture);assert.equal(first.routes.size,41);const raw=structuredClone(fixture);const r=structuredClone(raw.routes[0]);r.observedAtUtc='2027-01-01T00:00:00Z';r.legs[0].segments[0].origin=r.legs[0].segments[0].origin.toLowerCase();raw.routes.push(...structuredClone(raw.routes),r);const n=normalizeSnapshot(raw);assert.equal(n.routes.size,first.routes.size);assert.equal(n.routes.get(r.id).observedAtUtc,r.observedAtUtc);assert.deepEqual([...activeNodes(n.routes.values(),n.airports).keys()].sort(),[...activeNodes(first.routes.values(),first.airports).keys()].sort());assert.equal(slugFor({name:'Göteborg'},'GOT'),'goteborg-got');});
+test('public export excludes personal balance and invalid import rejected',()=>{assert(!('pointsBalance' in fixture.target));assert.throws(()=>normalizeSnapshot({...fixture,schemaVersion:'2.0'}));assert.throws(()=>normalizeSnapshot({...fixture,routes:[{}]}));});

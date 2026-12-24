@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E8DEC3">
+<title>Bonusjakten 27/28 · Vinterresor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Till översikten"><span class="compass" aria-hidden="true">✦</span><span>Bonusjakten <small>27/28</small></span></a>
+  <span class="season">20 dec 2027 – 10 jan 2028</span>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">SAS EuroBonus · Vinterexpeditionen</p>
+    <h1>Mot en varmare horisont</h1>
+    <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska observerade bonusrutter och hitta nästa steg mot julresan.</p>
+    <div class="stats" aria-live="polite">
+      <div><strong id="route-count">–</strong><span>Ruttkandidater</span></div>
+      <div><strong id="airport-count">–</strong><span>Flygplatser i urvalet</span></div>
+      <div><strong id="verified-count">–</strong><span>Verifierade genomgående</span></div>
+    </div>
+  </section>
+  <section class="map-section" aria-label="Interaktiv världskarta">
+    <div class="section-heading"><div><h2>Flygrutter över världen</h2><p>Välj en destination eller markör för att utforska alternativen.</p></div>
+      <label class="toggle"><input id="decor-toggle" type="checkbox" checked> Kartdekor</label>
+    </div>
+    <div class="map-frame">
+      <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="Karta, kan rullas vid inzoomning">
+        <div class="map-viewport" id="map-viewport" data-decor="on">
+          <img class="base-map" src="./assets/world-map.webp" alt="Ekvirektangulär världskarta" draggable="false">
+          <img class="decor-map" src="./assets/decor.webp" alt="" draggable="false">
+          <svg class="route-map" viewBox="0 0 3600 1800" preserveAspectRatio="xMidYMid meet" aria-label="Observerade flygsträckor och flygplatser">
+            <g id="static-routes-layer"></g>
+            <g id="live-nodes-layer"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="map-footer">
+        <div class="legend"><span><i class="line-sample"></i> Observerad sträcka</span><span><i class="node-sample"></i> Flygplats</span></div>
+        <div class="zoom-controls"><button id="zoom-out" type="button" aria-label="Zooma ut">−</button><button id="zoom-reset" type="button">100%</button><button id="zoom-in" type="button" aria-label="Zooma in">+</button></div>
+      </div>
+    </div>
+    <p id="map-status" class="muted" role="status"></p>
+  </section>
+  <section class="zone-section" aria-labelledby="zone-title">
+    <h2 id="zone-title">Indikativa zonpriser</h2>
+    <div class="zone-grid">
+      <article><span>Östafrika</span><strong>260 000 <small>p</small></strong></article>
+      <article><span>Södra Afrika</span><strong>360 000 <small>p</small></strong></article>
+      <article><span>Sydostasien</span><strong>380 000 <small>p</small></strong></article>
+    </div>
+    <p class="muted">Planeringsvärden enligt underlaget, inte aktuella offerter. Familjekalkyl för fyra med två vouchers; slutpris beror på zon, kabiner, rutt och voucherregler. Skatter och avgifter tillkommer.</p>
+  </section>
+  <section class="explore" aria-labelledby="explore-heading">
+    <div class="section-heading"><div><h2 id="explore-heading">Utforska resmöjligheterna</h2><p id="data-status" role="status">Hämtar senaste publicerade ögonblicksbild…</p></div><div class="actions"><button id="reload" type="button">Uppdatera</button><label class="file-button" for="import-file">Importera JSON<input id="import-file" type="file"></label></div></div>
+    <p id="import-status" role="status" class="import-status"></p>
+    <div class="filters">
+      <label>Sök<input id="search" type="search" placeholder="Flygplats, ort, flygbolag…"></label>
+      <label>Destination<select id="destination"><option value="">Alla destinationer</option></select></label>
+      <label>Kabin<select id="cabin"><option value="">Alla kabiner</option><option value="BUSINESS">Business</option><option value="PREMIUM">Premium</option><option value="ECONOMY">Economy</option><option value="FIRST">First</option></select></label>
+      <label>Ruttstatus<select id="candidate"><option value="">Alla statusar</option><option value="THROUGH_AWARD_VERIFIED">Genomgående verifierad</option><option value="LONG_HAUL_ONLY">Endast långdistans</option><option value="REGIONAL_SEGMENT">Regionalt delben</option><option value="UNVERIFIED">Ej verifierad</option></select></label>
+      <label>Sortera<select id="sort"><option value="newest">Senast observerad</option><option value="points">Lägsta enkelpoäng</option><option value="destination">Destination A–Ö</option><option value="departure">Tidigaste avgång</option></select></label>
+    </div>
+    <div class="results-heading"><p id="result-count"></p><button id="clear-filters" type="button" class="text-button">Rensa filter</button></div>
+    <div id="destination-summary" hidden></div>
+    <div id="routes" class="route-grid"></div>
+  </section>
+</main>
+<footer>LifeOS · Bonusjakten 27/28 <span>Observerad tillgång är inte en bokningsbekräftelse. Natural Earth · kartunderlag.</span></footer>
+</body>
+</html>

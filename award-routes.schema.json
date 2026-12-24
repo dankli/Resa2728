@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LifeOS SAS-Jul-2027 award routes snapshot v1",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAtUtc", "runId", "isDemo", "snapshotStatus", "airports", "routes"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "generatedAtUtc": {"type": "string", "format": "date-time"},
+    "runId": {"type": "string", "minLength": 1},
+    "isDemo": {"type": "boolean"},
+    "snapshotStatus": {"enum": ["COMPLETE", "PARTIAL", "FAILED"]},
+    "target": {
+      "type": "object",
+      "properties": {
+        "outboundFrom": {"type": "string", "format": "date"},
+        "outboundTo": {"type": "string", "format": "date"},
+        "returnFrom": {"type": "string", "format": "date"},
+        "returnTo": {"type": "string", "format": "date"},
+        "passengers": {"type": "integer", "minimum": 1},
+        "pointsBalance": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "airports": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Z]{3}$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "lat", "lon"],
+        "properties": {
+          "name": {"type": "string"},
+          "country": {"type": "string"},
+          "lat": {"type": ["number", "null"], "minimum": -90, "maximum": 90},
+          "lon": {"type": ["number", "null"], "minimum": -180, "maximum": 180}
+        }
+      }
+    },
+    "routes": {"type": "array", "items": {"$ref": "#/$defs/route"}}
+  },
+  "$defs": {
+    "iata": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "cabin": {"enum": ["ECONOMY", "PREMIUM", "BUSINESS", "FIRST", "UNKNOWN"]},
+    "points": {"type": ["integer", "null"], "minimum": 0},
+    "segment": {
+      "type": "object",
+      "required": ["origin", "destination", "flightNumber", "operatingCarrier", "departureUtc", "arrivalUtc", "ticketType"],
+      "properties": {
+        "origin": {"$ref": "#/$defs/iata"},
+        "destination": {"$ref": "#/$defs/iata"},
+        "flightNumber": {"type": ["string", "null"]},
+        "operatingCarrier": {"type": ["string", "null"]},
+        "departureUtc": {"type": ["string", "null"], "format": "date-time"},
+        "arrivalUtc": {"type": ["string", "null"], "format": "date-time"},
+        "departureLocal": {"type": ["string", "null"], "format": "date-time"},
+        "arrivalLocal": {"type": ["string", "null"], "format": "date-time"},
+        "ticketType": {"enum": ["AWARD", "FEEDER_HYPOTHESIS", "SEPARATE_TICKET", "UNKNOWN"]}
+      }
+    },
+    "group": {
+      "type": "object",
+      "required": ["passengers", "cabinBySegment", "observedAvailableSeats"],
+      "properties": {
+        "passengers": {"type": "integer", "minimum": 1},
+        "cabinBySegment": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/cabin"}},
+        "observedAvailableSeats": {"type": ["integer", "null"], "minimum": 0},
+        "voucherApplied": {"type": ["boolean", "null"]}
+      }
+    },
+    "leg": {
+      "type": "object",
+      "required": ["direction", "segments", "groups"],
+      "properties": {
+        "direction": {"enum": ["OUTBOUND", "RETURN"]},
+        "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/segment"}},
+        "groups": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/group"}}
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["id", "candidateType", "inventoryState", "observedAtUtc", "source", "legs", "returnStatus", "price"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "candidateType": {"enum": ["THROUGH_AWARD_VERIFIED", "LONG_HAUL_ONLY", "FEEDER_ADD_ON_HYPOTHESIS", "SPLIT_PNR_TCP_ONLY", "SEPARATE_TICKET", "UNVERIFIED"]},
+        "inventoryState": {"enum": ["AVAILABLE_OBSERVED", "UNAVAILABLE_OBSERVED", "OUTSIDE_OBSERVED_HORIZON", "STALE", "NOT_CHECKED", "ERROR"]},
+        "observedAtUtc": {"type": "string", "format": "date-time"},
+        "source": {"type": "string"},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "legs": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/leg"}},
+        "returnStatus": {"enum": ["OBSERVED", "NOT_OPEN_YET", "UNKNOWN", "NOT_FOUND"]},
+        "price": {
+          "type": "object",
+          "required": ["familyOneWayPoints", "estimatedFamilyRoundTripPoints", "verifiedFamilyRoundTripPoints"],
+          "properties": {
+            "familyOneWayPoints": {"$ref": "#/$defs/points"},
+            "estimatedFamilyRoundTripPoints": {"$ref": "#/$defs/points"},
+            "verifiedFamilyRoundTripPoints": {"$ref": "#/$defs/points"},
+            "voucherCount": {"type": ["integer", "null"], "minimum": 0},
+            "assumptions": {"type": "array", "items": {"type": "string"}},
+            "cashFees": {"type": "array", "items": {"type": "object", "required": ["amount", "currency", "kind"], "properties": {"amount": {"type": "number", "minimum": 0}, "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}, "kind": {"type": "string"}, "estimated": {"type": "boolean"}}}}
+          }
+        }
+      }
+    }
+  }
+}

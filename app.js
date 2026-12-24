@@ -1,0 +1,163 @@
+import {project,greatCirclePaths} from './geo.js';
+import {normalizeSnapshot,activeNodes,segments,destinationCode,slugFor,timestamp} from './data.js';
+const $=id=>document.getElementById(id);
+const controls=['search','destination','cabin','candidate','sort'];
+const labels={
+  THROUGH_AWARD_VERIFIED:'Genomgående verifierad',LONG_HAUL_ONLY:'Endast långdistans',FEEDER_ADD_ON_HYPOTHESIS:'Feeder-hypotes',SPLIT_PNR_TCP_ONLY:'Delade bokningar',SEPARATE_TICKET:'Separat biljett',UNVERIFIED:'Ej verifierad',REGIONAL_SEGMENT:'Regionalt delben',
+  AVAILABLE_OBSERVED:'Tillgång observerad',UNAVAILABLE_OBSERVED:'Ingen tillgång observerad',OUTSIDE_OBSERVED_HORIZON:'Utanför observationsperiod',STALE:'Inaktuell observation',NOT_CHECKED:'Ej kontrollerad',ERROR:'Kontrollfel',
+  OBSERVED:'Retur observerad',NOT_OPEN_YET:'Retur ej öppnad',UNKNOWN:'Retur okänd',NOT_FOUND:'Retur ej funnen',
+  ECONOMY:'Economy',PREMIUM:'Premium',BUSINESS:'Business',FIRST:'First',
+  AWARD:'Bonusbiljett',FEEDER_HYPOTHESIS:'Feeder-hypotes',UNKNOWN_TICKET:'Okänd biljett',OUTBOUND:'Utresa',RETURN:'Hemresa'
+};
+const label=v=>labels[v]||v||'Okänt';
+const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('sv-SE').format(n)+' p':'—';
+const date=v=>timestamp(v)?new Intl.DateTimeFormat('sv-SE',{dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(new Date(v))+' UTC':'Okänd tid';
+const localDate=(local,utc)=>local?local.slice(0,16).replace('T',' ')+' lokalt':date(utc);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+const svg=(tag,attrs)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+let snapshot=null, destinations=new Map(), zoom=1, pendingRequest=0;
+const all=()=>snapshot?[...snapshot.routes.values()]:[];
+const airport=c=>snapshot?.airports.get(c);
+const name=c=>airport(c)?.name||c;
+const routeCategory=r=>(r.tags||[]).includes('REGIONAL_SEGMENT')?'REGIONAL_SEGMENT':r.candidateType;
+const dest=r=>destinationCode(r);
+const slug=c=>slugFor(airport(c),c);
+const verified=r=>r.candidateType==='THROUGH_AWARD_VERIFIED';
+const slugCode=()=>{let value;try{value=decodeURIComponent(location.hash.slice(1));}catch{return '';}if(!value.startsWith('destination/'))return '';return [...destinations.keys()].find(c=>slug(c)===value.slice(12))||'';};
+function navigate(c){const hash=c?'#destination/'+encodeURIComponent(slug(c)):'#';if(location.hash===hash||(!c&&!location.hash))render();else location.hash=hash;}
+function refreshDestinations(){
+  destinations=new Map();
+  for(const r of all()){const c=dest(r);destinations.set(c,(destinations.get(c)||0)+1);}
+  const options=[new Option('Alla destinationer','')];
+  for(const c of [...destinations.keys()].sort((a,b)=>name(a).localeCompare(name(b),'sv')))options.push(new Option(name(c)+' ('+c+')',c));
+  $('destination').replaceChildren(...options);$('destination').value=slugCode();
+}
+function filtered(){
+  const s=$('search').value.trim().toLocaleLowerCase('sv'),d=$('destination').value, cabin=$('cabin').value, category=$('candidate').value;
+  const rows=all().filter(r=>{
+    if(d&&dest(r)!==d)return false;
+    if(category&&routeCategory(r)!==category&&!(category==='UNVERIFIED'&&r.candidateType==='UNVERIFIED'))return false;
+    if(cabin&&!r.legs.some(l=>l.groups.some(g=>Array.isArray(g.cabinBySegment)&&g.cabinBySegment.includes(cabin))))return false;
+    if(!s)return true;
+    const words=[r.id,r.source,r.candidateType,...(r.tags||[]),...segments(r).flatMap(v=>[v.origin,name(v.origin),v.destination,name(v.destination),v.flightNumber,v.operatingCarrier])].filter(Boolean).join(' ').toLocaleLowerCase('sv');
+    return s.split(/\s+/).every(w=>words.includes(w));
+  });
+  const getPoints=r=>Number.isFinite(r.price.familyOneWayPoints)?r.price.familyOneWayPoints:Infinity;
+  const first=r=>segments(r)[0].departureUtc;
+  const compare={
+    newest:(a,b)=>timestamp(b.observedAtUtc)-timestamp(a.observedAtUtc),
+    points:(a,b)=>getPoints(a)-getPoints(b),
+    destination:(a,b)=>name(dest(a)).localeCompare(name(dest(b)),'sv'),
+    departure:(a,b)=>(timestamp(first(a))||Infinity)-(timestamp(first(b))||Infinity)
+  }[$('sort').value];
+  return rows.sort((a,b)=>(compare(a,b)||0)||a.id.localeCompare(b.id));
+}
+function showMap(rows){
+  const routesLayer=$('static-routes-layer'),nodesLayer=$('live-nodes-layer');routesLayer.replaceChildren();nodesLayer.replaceChildren();
+  const nodes=activeNodes(rows,snapshot?.airports||new Map()),edges=new Map(),selected=$('destination').value;
+  let missing=0;
+  for(const r of rows)for(const s of segments(r)){
+    const a=nodes.get(s.origin),b=nodes.get(s.destination);
+    if(!a||!b){missing++;continue;}
+    const key=[s.origin,s.destination].sort().join('-');
+    if(!edges.has(key))edges.set(key,{a,b,selected:false});
+    if(selected&&dest(r)===selected)edges.get(key).selected=true;
+  }
+  for(const {a,b,selected} of edges.values())for(const d of greatCirclePaths(a,b)){
+    const p=svg('path',{d,class:'route-arc'+(selected?' selected':''),'aria-hidden':'true'});routesLayer.append(p);
+  }
+  for(const [c,a] of nodes){
+    const [x,y]=project(a.lon,a.lat);
+    const g=svg('g',{class:'airport-node'+(selected===c?' selected':''),transform:`translate(${x},${y})`,tabindex:'0',role:'button','aria-label':name(c)+' ('+c+')'});
+    const title=svg('title',{});title.textContent=name(c)+' ('+c+')';g.append(title);
+    g.append(svg('circle',{r:24,fill:'transparent',opacity:'0'}));g.append(svg('circle',{r:10}));
+    // Offset labels alternately where European hubs are closely spaced.
+    const text=svg('text',{x:15,y:-15});text.textContent=c;g.append(text);
+    const pick=()=>{if(destinations.has(c)){$('search').value='';navigate(c);}else{$('search').value=c;navigate('');}};
+    g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+    nodesLayer.append(g);
+  }
+  $('airport-count').textContent=nodes.size;
+  $('map-status').textContent=missing?`${edges.size} unika sträckor · ${missing} segment kan inte ritas eftersom koordinater saknas.`:`${edges.size} unika sträckor · ${nodes.size} flygplatser i aktuellt urval.`;
+}
+function pill(text,cls=''){return el('span','pill '+cls,text);}
+function priceItem(text,v){const box=el('div','price-item');box.append(el('span','',text),el('strong','',fmt(v)));return box;}
+function makeCard(r){
+  const c=dest(r),category=routeCategory(r),card=el('article','route-card'),head=el('div','route-top'),titles=el('div');
+  titles.append(el('h3','',name(c)+' · '+c),el('p','route-kicker',r.legs.map(l=>[l.segments[0].origin,...l.segments.map(s=>s.destination)].join(' → ')).join(' / ')));
+  const jump=el('a','jump','Visa på kartan');jump.href='#destination/'+encodeURIComponent(slug(c));jump.addEventListener('click',()=>{$('search').value='';$('destination').value=c;render()});titles.append(jump);head.append(titles,pill(label(category),verified(r)?'verified':'warning'));card.append(head);
+  const status=el('div','pills');status.append(pill(label(r.inventoryState),r.inventoryState==='AVAILABLE_OBSERVED'?'verified':'warning'),pill(label(r.returnStatus)));
+  if(category!==r.candidateType)status.append(pill(label(r.candidateType),'warning'));card.append(status);
+  const first=r.legs[0].segments[0];
+  card.append(el('p','',localDate(first.departureLocal,first.departureUtc)+' · '+r.legs.map(l=>l.groups.map(g=>`${g.passengers??'?' } res · ${(g.cabinBySegment||[]).map(label).join(' / ')}`).join(' + ')).join(' · ')));
+  const price=el('div','route-price');
+  price.append(priceItem('Enkel, familj',r.price.familyOneWayPoints));
+  if(Number.isFinite(r.price.verifiedFamilyRoundTripPoints))price.append(priceItem('Verifierat t/r',r.price.verifiedFamilyRoundTripPoints));
+  else price.append(priceItem('Indikativt t/r',r.price.estimatedFamilyRoundTripPoints));
+  card.append(price);
+  if(category==='REGIONAL_SEGMENT')card.append(el('p','route-kicker','Endast detta regionala delben – inte pris för hela resan från Sverige.'));
+  else if(!verified(r))card.append(el('p','route-kicker','Anslutningar och genomgående biljett måste verifieras.'));
+  const details=el('details'),summary=el('summary','','Flygdetaljer & prisvillkor');details.append(summary);
+  for(const l of r.legs){
+    details.append(el('p','',label(l.direction)));
+    const list=el('ul');
+    for(const s of l.segments)list.append(el('li','',`${name(s.origin)} (${s.origin}) → ${name(s.destination)} (${s.destination}) · ${s.flightNumber||'Flygnr okänt'} · ${s.operatingCarrier||'Operatör okänd'} · ${localDate(s.departureLocal,s.departureUtc)} – ${localDate(s.arrivalLocal,s.arrivalUtc)} · ${label(s.ticketType)}`));
+    details.append(list);
+    for(const g of l.groups)details.append(el('p','route-kicker',`${g.passengers??'?'} resenärer · observerade platser: ${g.observedAvailableSeats??'okänt'} · voucher: ${g.voucherApplied===true?'enligt underlaget tillämpad':g.voucherApplied===false?'ej tillämpad':'ej verifierad'}`));
+  }
+  if(Array.isArray(r.price.assumptions)&&r.price.assumptions.length){const list=el('ul');for(const a of r.price.assumptions)list.append(el('li','',String(a)));details.append(list);}
+  if(Array.isArray(r.price.cashFees)&&r.price.cashFees.length){details.append(el('p','',r.price.cashFees.map(f=>`${f.amount} ${f.currency} (${f.kind}${f.estimated?', uppskattat':''})`).join(' · ')));}
+  details.append(el('p','route-kicker','Observerat '+date(r.observedAtUtc)+' · Källa: '+(r.source||'okänd')));
+  card.append(details);return card;
+}
+function render(){
+  const rows=filtered(),r=all(),selected=$('destination').value;
+  $('route-count').textContent=r.length;
+  $('verified-count').textContent=r.filter(verified).length;
+  $('result-count').textContent=`Visar ${rows.length} av ${r.length} ruttkandidater`;
+  const banner=$('destination-summary');banner.replaceChildren();banner.hidden=!selected;
+  if(selected){banner.className='destination-banner';banner.append(el('h3','',name(selected)+' · '+selected),el('p','',`${destinations.get(selected)||0} kandidater i underlaget. En destination kan innehålla regionala eller ofullständiga delsträckor.`));}
+  $('routes').replaceChildren(...(rows.length?rows.map(makeCard):[el('div','empty',snapshot?'Inga träffar för de valda filtren.':'Inget ruttunderlag laddat. Importera JSON eller försök uppdatera.')]));showMap(rows);
+}
+function install(raw,source){
+  const newSnapshot=normalizeSnapshot(raw);
+  if(raw.snapshotStatus==='FAILED'&&snapshot)throw Error('Misslyckad ögonblicksbild – föregående underlag behålls.');
+  snapshot=newSnapshot;refreshDestinations();
+  const t=raw.target||{};
+  $('data-status').textContent=`${source} · ${raw.isDemo?'DEMO · ':''}${raw.snapshotStatus==='COMPLETE'?'Komplett export':raw.snapshotStatus==='PARTIAL'?'Delvis export':'Misslyckad export'} · ${date(raw.generatedAtUtc)}`+(t.outboundFrom&&t.returnTo?` · sökfönster ${t.outboundFrom}–${t.returnTo}`:'')+'. Ingen liveförfrågan till SAS.';
+  render();
+}
+async function reload(){
+  const request=++pendingRequest;
+  $('reload').disabled=true;
+  $('import-status').textContent='';
+  try{
+    const response=await fetch('./award-routes.json',{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const raw=await response.json();if(request===pendingRequest)install(raw,'Publicerat underlag');
+  }catch(e){if(request===pendingRequest)$('import-status').textContent='Kunde inte läsa publicerat underlag. '+e.message+(snapshot?' Föregående underlag behålls.':' Använd HTTPS eller importera lokalt.');}
+  finally{$('reload').disabled=false;}
+}
+$('import-file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;const request=++pendingRequest;
+  try{
+    if(file.size>10*1024*1024)throw Error('Filen är större än 10 MB.');
+    const raw=JSON.parse(await file.text());if(request!==pendingRequest)return;
+    install(raw,'Lokal import');$('import-status').textContent='Importerad: '+file.name+' · '+snapshot.routes.size+' unika rutter. Filen stannar i webbläsaren.';
+  }catch(e){if(request===pendingRequest)$('import-status').textContent='Import misslyckades: '+e.message+' Föregående underlag behålls.';}finally{e.target.value='';}
+});
+$('reload').addEventListener('click',reload);
+for(const key of controls){
+  $(key).addEventListener(key==='search'?'input':'change',()=>key==='destination'?navigate($('destination').value):render());
+}
+window.addEventListener('hashchange',()=>{$('destination').value=slugCode();render();});
+$('clear-filters').addEventListener('click',()=>{for(const key of controls)$(key).value=key==='sort'?'newest':'';navigate('');render();});
+$('decor-toggle').addEventListener('change',e=>{$('map-viewport').dataset.decor=e.target.checked?'on':'off';});
+function setZoom(z){
+  const scroll=$('map-scroll'),old=$('map-viewport').getBoundingClientRect();const cx=(scroll.scrollLeft+scroll.clientWidth/2)/old.width,cy=(scroll.scrollTop+scroll.clientHeight/2)/old.height;
+  zoom=Math.min(4,Math.max(1,z));$('map-viewport').style.width=(zoom*100)+'%';$('zoom-reset').textContent=Math.round(zoom*100)+'%';
+  const rect=$('map-viewport').getBoundingClientRect();scroll.scrollLeft=cx*rect.width-scroll.clientWidth/2;scroll.scrollTop=cy*rect.height-scroll.clientHeight/2;
+  $('zoom-out').disabled=zoom===1;$('zoom-in').disabled=zoom===4;
+}
+$('zoom-in').addEventListener('click',()=>setZoom(zoom+.5));$('zoom-out').addEventListener('click',()=>setZoom(zoom-.5));$('zoom-reset').addEventListener('click',()=>setZoom(1));
+setZoom(1);reload();

@@ -10,3 +10,12 @@ test('antimeridian crossings in both directions with exact matching edge latitud
 test('same point, antipodes and polar route are finite',()=>{assert.deepEqual(greatCirclePaths({lat:0,lon:0},{lat:0,lon:0}),[]);for(const [a,b] of [[{lat:0,lon:0},{lat:0,lon:180}],[{lat:80,lon:-170},{lat:85,lon:30}],[{lat:0,lon:180},{lat:0,lon:-170}]])checkPath(greatCirclePaths(a,b));});
 test('real export normalizes, reimport is idempotent, newest duplicate wins and IATA is case-insensitive',()=>{const first=normalizeSnapshot(fixture);assert.equal(first.routes.size,41);const raw=structuredClone(fixture);const r=structuredClone(raw.routes[0]);r.observedAtUtc='2027-01-01T00:00:00Z';r.legs[0].segments[0].origin=r.legs[0].segments[0].origin.toLowerCase();raw.routes.push(...structuredClone(raw.routes),r);const n=normalizeSnapshot(raw);assert.equal(n.routes.size,first.routes.size);assert.equal(n.routes.get(r.id).observedAtUtc,r.observedAtUtc);assert.deepEqual([...activeNodes(n.routes.values(),n.airports).keys()].sort(),[...activeNodes(first.routes.values(),first.airports).keys()].sort());assert.equal(slugFor({name:'Göteborg'},'GOT'),'goteborg-got');});
 test('public export excludes personal balance and invalid import rejected',()=>{assert(!('pointsBalance' in fixture.target));assert.throws(()=>normalizeSnapshot({...fixture,schemaVersion:'2.0'}));assert.throws(()=>normalizeSnapshot({...fixture,routes:[{}]}));});
+test('airport labels avoid overlapping bounds even in a dense mobile viewport',async()=>{
+  const {layoutAirportLabels}=await import('../geo.js');
+  const points=[{code:'AAA',x:1800,y:900},{code:'BBB',x:1810,y:909},{code:'CCC',x:1790,y:910},{code:'DDD',x:1815,y:890}];
+  for(const width of [340,1200]){
+    const labels=[...layoutAirportLabels(points,width).values()].filter(p=>!p.hidden);
+    assert.equal(labels.length,points.length);
+    for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i],b=labels[j];assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y);}
+  }
+});

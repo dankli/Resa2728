@@ -1,4 +1,4 @@
-import {project,greatCirclePaths} from './geo.js';
+import {project,greatCirclePaths,layoutAirportLabels} from './geo.js';
 import {normalizeSnapshot,activeNodes,segments,destinationCode,slugFor,timestamp} from './data.js';
 const $=id=>document.getElementById(id);
 const controls=['search','destination','cabin','candidate','sort'];
@@ -66,13 +66,18 @@ function showMap(rows){
   for(const {a,b,selected} of edges.values())for(const d of greatCirclePaths(a,b)){
     const p=svg('path',{d,class:'route-arc'+(selected?' selected':''),'aria-hidden':'true'});routesLayer.append(p);
   }
-  for(const [c,a] of nodes){
-    const [x,y]=project(a.lon,a.lat);
+  const points=[...nodes].map(([c,a])=>{const [x,y]=project(a.lon,a.lat);return {code:c,x,y};});
+  points.sort((a,b)=>Number(b.code===selected)-Number(a.code===selected)||a.code.localeCompare(b.code));
+  const positions=layoutAirportLabels(points,$('map-viewport').getBoundingClientRect().width);
+  for(const {code:c,x,y} of points){
+    const a=nodes.get(c),pos=positions.get(c);
     const g=svg('g',{class:'airport-node'+(selected===c?' selected':''),transform:`translate(${x},${y})`,tabindex:'0',role:'button','aria-label':name(c)+' ('+c+')'});
     const title=svg('title',{});title.textContent=name(c)+' ('+c+')';g.append(title);
-    g.append(svg('circle',{r:24,fill:'transparent',opacity:'0'}));g.append(svg('circle',{r:10}));
-    // Offset labels alternately where European hubs are closely spaced.
-    const text=svg('text',{x:15,y:-15});text.textContent=c;g.append(text);
+    if(!pos.hidden){
+      if(pos.leader)g.append(svg('line',{class:'label-leader',x1:0,y1:0,x2:pos.x+pos.w/2-x,y2:pos.y+pos.h/2-y}));
+      const text=svg('text',{x:pos.x-x,y:pos.baseline-y,style:'font-size:'+pos.font+'px;stroke-width:'+pos.font*.19+'px'});text.textContent=c;g.append(text);
+    }
+    g.append(svg('circle',{r:pos.radius*2.8,opacity:'0'}));g.append(svg('circle',{r:pos.radius}));
     const pick=()=>{if(destinations.has(c)){$('search').value='';navigate(c);}else{$('search').value=c;navigate('');}};
     g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
     nodesLayer.append(g);
@@ -87,7 +92,10 @@ function makeCard(r){
   titles.append(el('h3','',name(c)+' · '+c),el('p','route-kicker',r.legs.map(l=>[l.segments[0].origin,...l.segments.map(s=>s.destination)].join(' → ')).join(' / ')));
   const jump=el('a','jump','Visa på kartan');jump.href='#destination/'+encodeURIComponent(slug(c));jump.addEventListener('click',()=>{$('search').value='';$('destination').value=c;render()});titles.append(jump);head.append(titles,pill(label(category),verified(r)?'verified':'warning'));card.append(head);
   const status=el('div','pills');status.append(pill(label(r.inventoryState),r.inventoryState==='AVAILABLE_OBSERVED'?'verified':'warning'),pill(label(r.returnStatus)));
-  if(category!==r.candidateType)status.append(pill(label(r.candidateType),'warning'));card.append(status);
+  if(category!==r.candidateType)status.append(pill(label(r.candidateType),'warning'));
+  const tags={'REVERSE_CONTROL':'Omvänd kontroll – ej returförslag','NEEDS_FEEDER':'Feeder saknas','NEEDS_ZONE_PRICE_CHECK':'Zonpris ej verifierat','DRY_CARRIER':'Alkoholfritt flygbolag'};
+  for(const tag of r.tags||[])if(tags[tag])status.append(pill(tags[tag],'warning'));
+  card.append(status);
   const first=r.legs[0].segments[0];
   card.append(el('p','',localDate(first.departureLocal,first.departureUtc)+' · '+r.legs.map(l=>l.groups.map(g=>`${g.passengers??'?' } res · ${(g.cabinBySegment||[]).map(label).join(' / ')}`).join(' + ')).join(' · ')));
   const price=el('div','route-price');
@@ -160,4 +168,7 @@ function setZoom(z){
   $('zoom-out').disabled=zoom===1;$('zoom-in').disabled=zoom===4;
 }
 $('zoom-in').addEventListener('click',()=>setZoom(zoom+.5));$('zoom-out').addEventListener('click',()=>setZoom(zoom-.5));$('zoom-reset').addEventListener('click',()=>setZoom(1));
+let oldWidth=0;
+const resizeObserver=new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(Math.abs(width-oldWidth)>.5){oldWidth=width;if(snapshot)showMap(filtered());}});
+resizeObserver.observe($('map-viewport'));
 setZoom(1);reload();

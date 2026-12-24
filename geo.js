@@ -45,3 +45,30 @@ export function greatCirclePaths(from,to) {
   pieces.push(current);
   return pieces.filter(points=>points.length>1).map(path);
 }
+
+// Map labels use screen-size units mapped back to SVG coordinates. Place each
+// label around its true marker and avoid both other labels and all marker disks.
+export function layoutAirportLabels(points, screenWidth) {
+  const scale=WIDTH/Math.max(1,screenWidth), font=11*scale, radius=3.4*scale;
+  const width=font*2.35,height=font*1.2, pad=2*scale, boxes=[],result=new Map();
+  const overlaps=(a,b)=>!(a.x+a.w+pad<b.x||b.x+b.w+pad<a.x||a.y+a.h+pad<b.y||b.y+b.h+pad<a.y);
+  const markerBoxes=points.map(p=>({x:p.x-radius,y:p.y-radius,w:radius*2,h:radius*2}));
+  for(const p of points){
+    let found=null;
+    outer:for(const distance of [10,18,28,40,58,80,110]){
+      const gap=scale*distance;
+      for(const [dx,dy] of [[1,-1],[1,1],[-1,-1],[-1,1],[1,0],[-1,0],[0,-1],[0,1]]){
+        const x=p.x+dx*gap-(dx<0?width:dx===0?width/2:0);
+        const y=p.y+dy*gap-(dy<0?height:dy===0?height/2:0);
+        const box={x,y,w:width,h:height};
+        if(x<pad||y<pad||x+width>WIDTH-pad||y+height>HEIGHT-pad)continue;
+        if(boxes.some(b=>overlaps(box,b))||markerBoxes.some(b=>overlaps(box,b)))continue;
+        found={...box,font,radius,baseline:y+font*.95,leader:distance>18};boxes.push(box);break outer;
+      }
+    }
+    // Very dense views may omit an individual label rather than obscure
+    // another airport. The marker remains selectable and exposes its title.
+    result.set(p.code,found||{radius,font,hidden:true});
+  }
+  return result;
+}

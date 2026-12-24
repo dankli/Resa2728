@@ -1,0 +1,69 @@
+# Bonusjakten 27/28
+
+En mobilanpassad, statisk reseguide för SAS EuroBonus vinterresa 20 december 2027 – 10 januari 2028. Fyra resenärer, två Amex 2-för-1 som kalkylantagande. Appen visar det publicerade observationsunderlaget – den söker inte live i SAS och reserverar inga platser.
+
+## Kom igång
+
+- GitHub Pages: **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**. Aktivera HTTPS när tillgängligt. Förväntad URL: https://dankli.github.io/Resa2728/
+- Lokal utveckling: `python -m http.server 8000`, öppna http://localhost:8000. Ingen npm-installation eller byggprocess behövs.
+- Ändringar i main publiceras automatiskt när Pages har aktiverats. Alla resursvägar är relativa, även under en projekt-subpath.
+- `npm test` eller `node --test tests/*.test.js` kör kärntesterna (Node 18+).
+
+## Struktur
+
+```text
+index.html
+styles.css
+app.js
+geo.js
+data.js
+award-routes.json
+award-routes.schema.json
+map-projection.json
+assets/
+  world-map.webp
+  decor.webp
+scripts/
+  drive-sync.gs
+tests/
+  core.test.js
+package.json
+.nojekyll
+README.md
+```
+
+- `index.html`: semantisk HTML, responsiv kartvy och filter.
+- `app.js`: hash-navigering (#destination/<slug>), presentation, filtrering, sortering och lokal JSON-import.
+- `geo.js`: WGS84 Plate Carrée (3600 × 1800), storcirkelinterpolation, exakt datumlinjeklyvning.
+- `data.js`: normalisering med Map, senaste observation vinner vid dubbletter på route.id, flygplatskoder normaliseras till versaler.
+- `award-routes.json`: publicerad ögonblicksbild enligt schema 1.0, utan personlig poängbalans.
+- `assets/`: originalassets från Drive. Baskarta 3600 × 1800; dekor 1774 × 887. Båda renderas exakt 2:1 med SVG viewBox 0 0 3600 1800, utan crop eller offset. Kartdekor kan stängas av.
+- `#static-routes-layer`: unika observerade segment i aktuellt urval; `#live-nodes-layer`: unika aktiva flygplatser med koordinater. Rutter utan koordinater finns kvar i listan.
+- `tests/`: projektion, datumlinjen, polarfall, deduplicering och grundvalidering.
+- `scripts/drive-sync.gs`: valfri serverbaserad Drive → GitHub-synk.
+
+Kartgeometri: Natural Earth 1:110m land polygons (public domain). Illustration och dekorlagret från projektets egna resurser. Cinzel/Lora laddas från Google Fonts, med lokala serif-fallbacks. Den handillustrerade antika kartan är inspiration, inte geografisk baskarta (ingen säker pixelregistrering).
+
+## Data och tolkning
+
+Drive är primär källa för ögonblicksbilder; GitHub innehåller en publik kopia. Det senast publicerade underlaget laddas automatiskt med `fetch` över HTTPS. Lokal import ersätter ögonblicksbilden i minnet, utan uppladdning till GitHub eller Drive. En ny import av samma fil skapar inga dubbletter. Filväljaren har inget accept-attribut. Filimport är reservväg, inte huvudflöde.
+
+Observerat är inte samma sak som bokningsbart nu. Kandidattyp, observationstid, returstatus, kabiner, antal platser och kalkylantaganden kommer från exporten. Regionala delben får aldrig presenteras som en hel resa från Sverige. Zonpriser (260k Östafrika, 360k Södra Afrika, 380k Sydostasien) är indikativa planeringsvärden enligt briefen, inte verifierade priser. Exportens sökfönster kan vara snävare än appens övergripande vinterperiod.
+
+## Automatisk synk från Drive (valfri)
+
+1. Skapa ett fristående projekt på https://script.google.com/ och klistra in `scripts/drive-sync.gs`.
+2. Skapa en **fine-grained PAT** på GitHub: https://github.com/settings/personal-access-tokens/new. Välj bara detta repo under Repository access, och **Contents: Read and write**. Välj kort giltighetstid och rotera vid behov. Ingen admin- eller workflow-behörighet behövs.
+3. I Apps Script **Project Settings → Script properties**:
+   - `GITHUB_TOKEN`: din PAT (hemlig; lägg aldrig i repo, webbläsare, logg eller chat).
+   - `DRIVE_FOLDER_ID`: ID för mappen **LifeOS/SAS-Jul-2027-Webbkarta** (delen efter /folders/ i Drive-URL).
+   - `GITHUB_BRANCH`: `main` (valfri).
+4. Kör `syncAwardRoutes` manuellt första gången och godkänn Googles behörighetsdialog. Kontrollera GitHub-commit och Pages-publicering.
+5. Under **Triggers** skapar du en tidsbaserad trigger för `syncAwardRoutes`, exempelvis varje timme efter LifeOS-exporten. Om LifeOS-dispatchern redan styr publicering, välj endast en synkväg så att du inte får dubbla jobb. `syncMapAssets` körs manuellt vid ändringar av kartfiler.
+6. Skriptet hoppar över identiska filer, stoppar vid ofullständig/demo/misslyckad export och äldre datum, samt använder GitHub-filens SHA som samtidighetsskydd. Det ändrar inte originalfilen i Drive. Första synken kan formatera om JSON.
+
+**OBS: repot och GitHub Pages är publika.** Skriptet använder fältallowlist och tar bort `target.pointsBalance`. Lägg inga bokningskoder, personnamn, privata anteckningar, credentials eller annat känsligt i publicerade fält (även fria textfält som assumptions, tags, source och runId). Script properties är för projektets ägare/redigerare; dela inte projektet med obehöriga. GitHub Pages har ingen privat familjeinloggning här.
+
+## Antigravity
+
+Hämta alltid senaste main före ändringar. Ändra UI-/kartfiler utan att skriva över award-routes.json från äldre lokal kopia. Kör tester och öppna appen via lokal HTTP-server. Skicka kodändringar i egen branch/PR; datasync uppdaterar main oberoende av UI-utveckling.

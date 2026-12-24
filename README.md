@@ -67,3 +67,7 @@ Observerat är inte samma sak som bokningsbart nu. Kandidattyp, observationstid,
 ## Antigravity
 
 Hämta alltid senaste main före ändringar. Ändra UI-/kartfiler utan att skriva över award-routes.json från äldre lokal kopia. Kör tester och öppna appen via lokal HTTP-server. Skicka kodändringar i egen branch/PR; datasync uppdaterar main oberoende av UI-utveckling.
+
+### Destinationsöversikt
+
+Översikten grupperar filtrerade observationer per destinations-IATA. Varje resmål visas en gång med antal kandidater; välj kortet för alla detaljrutter. Omvända kontrollrutter med egna destinationer visas i en separat utfällbar sektion. Prisindikationen på destinationskortet visas endast vid jämförbart omfång (regionalt delben, långdistansdel eller genomgående). Inga observationer tas bort från exporten.

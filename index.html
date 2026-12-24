@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=2">
-<script type="module" src="./app.js?v=2"></script>
+<link rel="stylesheet" href="./styles.css?v=3">
+<script type="module" src="./app.js?v=3"></script>
 </head>
 <body>
 <header class="site-header">
@@ -22,6 +22,7 @@
     <h1>Mot en varmare horisont</h1>
     <p>Fyra resenärer, två 2-för-1-vouchers och en värld av möjligheter. Utforska observerade bonusrutter och hitta nästa steg mot julresan.</p>
     <div class="stats" aria-live="polite">
+      <div><strong id="destination-count">–</strong><span>Potentiella resmål</span></div>
       <div><strong id="route-count">–</strong><span>Ruttkandidater</span></div>
       <div><strong id="airport-count">–</strong><span>Flygplatser i urvalet</span></div>
       <div><strong id="verified-count">–</strong><span>Verifierade genomgående</span></div>
@@ -71,6 +72,7 @@
     <div class="results-heading"><p id="result-count"></p><button id="clear-filters" type="button" class="text-button">Rensa filter</button></div>
     <div id="destination-summary" hidden></div>
     <div id="routes" class="route-grid"></div>
+    <details id="control-panel" class="control-panel" hidden><summary id="control-count"></summary><p class="muted">Omvända kontroller kan ge vägledning om rutter men är inte faktiska förslag på julresans hemresa.</p><div id="control-routes" class="route-grid"></div></details>
   </section>
 </main>
 <footer>LifeOS · Bonusjakten 27/28 <span>Observerad tillgång är inte en bokningsbekräftelse. Natural Earth · kartunderlag.</span></footer>

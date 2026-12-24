@@ -39,3 +39,18 @@ export function activeNodes(routes,airports){
   }
   return nodes;
 }
+
+// Group an already filtered/sorted list without dropping any observations.
+// Control-only destinations are rendered separately from potential holiday stops.
+export const isReverseControl = route => Array.isArray(route.tags)&&route.tags.includes('REVERSE_CONTROL');
+export function groupDestinations(routes){
+  const groups=new Map();
+  for(const route of routes){
+    const c=destinationCode(route);
+    if(!groups.has(c))groups.set(c,{code:c,routes:[],controlOnly:true});
+    const group=groups.get(c);
+    group.routes.push(route);
+    if(!isReverseControl(route))group.controlOnly=false;
+  }
+  return [...groups.values()];
+}

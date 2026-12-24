@@ -19,3 +19,19 @@ test('airport labels avoid overlapping bounds even in a dense mobile viewport',a
     for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i],b=labels[j];assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y);}
   }
 });
+test('destination overview groups candidates without losing any rows, and separates reverse controls',async()=>{
+  const {groupDestinations,destinationCode}=await import('../data.js');
+  const rows=[...normalizeSnapshot(fixture).routes.values()];
+  const grouped=groupDestinations(rows);
+  assert.equal(grouped.length,new Set(rows.map(destinationCode)).size);
+  assert.equal(grouped.reduce((n,g)=>n+g.routes.length,0),rows.length);
+  assert.deepEqual(grouped.flatMap(g=>g.routes.map(r=>r.id)).sort(),rows.map(r=>r.id).sort());
+  const mombasa=grouped.find(g=>g.code==='MBA');
+  assert.equal(mombasa.routes.length,rows.filter(r=>destinationCode(r)==='MBA').length);
+  assert.equal(mombasa.controlOnly,false);
+  assert.deepEqual(grouped.filter(g=>g.controlOnly).map(g=>g.code).sort(),['AMS','CDG']);
+  assert.equal(groupDestinations([]).length,0);
+  const mixed=groupDestinations([{...mombasa.routes[0],tags:['REVERSE_CONTROL']},mombasa.routes[0]]);
+  assert.equal(mixed.length,1);
+  assert.equal(mixed[0].controlOnly,false);
+});

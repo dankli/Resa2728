@@ -4,3 +4,22 @@
 @media(max-width:480px){.site-header{padding:.75rem 1rem}.compass{width:1.8rem;height:1.8rem}.season{font-size:.69rem}.intro{padding:1.75rem 0 1.25rem}.intro>p:not(.eyebrow){font-size:.95rem}.map-footer{padding:.5rem}.zone-grid{gap:.4rem}.zone-grid article{padding:.7rem .35rem}.zone-grid span{font-size:.69rem}.zone-grid strong{font-size:1rem}.filters{padding:.65rem;gap:.5rem}.route-card{padding:.9rem}.zoom-controls button{min-height:36px}.brand{gap:.35rem}}
 .map-scroll{aspect-ratio:2/1}
 .label-leader{stroke:#6e3e30;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.7;pointer-events:none}
+.route-grid{align-items:start}
+.destination-card{display:flex;flex-direction:column;gap:.7rem}
+.destination-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:.7rem}
+.destination-card-heading h3{font-size:1.35rem}
+.destination-card .destination-code{font-size:.72rem;font-weight:700;letter-spacing:.075em;color:#914d36;margin:0 0 .25rem}
+.destination-count{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;background:#eee4cc;border:1px solid var(--line);padding:.36rem .65rem;border-radius:5px;min-width:4rem}
+.destination-count strong{color:#914d36;font-size:1.3rem;line-height:1.2}
+.destination-count span{font-size:.64rem;color:var(--muted)}
+.destination-card .destination-description{font-size:.82rem;color:var(--muted);margin:0}
+.destination-price{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-top:1px solid #e7dcc6;padding-top:.6rem}
+.destination-price span{font-size:.73rem;color:var(--muted)}
+.destination-price strong{font-size:1rem;color:#914d36}
+.destination-open{display:block;background:#a34234;color:#fff;text-align:center;padding:.7rem .8rem;border-radius:4px;text-decoration:none;font-size:.84rem;font-weight:600}
+.destination-open:hover{background:#81362d}
+.destination-banner-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.control-panel{margin-top:1.5rem;padding:1rem;border:1px solid var(--line);background:#eee4cc;border-radius:5px}
+.control-panel summary{cursor:pointer;font-weight:600;font-size:.88rem}
+.control-panel .route-grid{margin-top:.9rem}
+#explore-heading{scroll-margin-top:1rem}
